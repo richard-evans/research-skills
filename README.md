@@ -16,7 +16,7 @@ Copy (or symlink) a skill folder into your agent's skills directory. For
 Claude Code:
 
 ```bash
-git clone <this repository> ~/src/research-skills
+git clone https://github.com/richard-evans/research-skills.git ~/src/research-skills
 ln -s ~/src/research-skills/scientific-writing ~/.claude/skills/scientific-writing
 ```
 
