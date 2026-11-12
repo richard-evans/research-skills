@@ -1,0 +1,55 @@
+#===========================================================================
+#  skyrmion.colour  --  Blue-white-red diverging palette for gnuplot
+#
+#  A diverging navy -> steel blue -> near-white -> terracotta -> deep red
+#  ramp, sampled from the s_z colour bar of the laser-induced fused skyrmion
+#  schematic (POV-Ray, scientific-visualisation skill). Close in character
+#  to ColorBrewer RdBu. The natural choice for signed quantities with a
+#  meaningful zero, such as a magnetisation component from -1 to +1: blue
+#  for negative, white for zero, red for positive.
+#
+#  Series colours run from the blue end to the red end (ls 1-5), skipping
+#  the pale centre, which has no contrast on white. Use the order for a
+#  sweep, or treat ls 1/ls 5 as a contrasting pair.
+#
+#  Load after the journal style:
+#    load "skyrmion.colour"
+#===========================================================================
+
+# Full diverging palette for pm3d colour maps / surfaces (-1 blue -> +1 red).
+set palette defined ( \
+  0.0 '#143568', \
+  0.1 '#3a6daf', \
+  0.2 '#5f99c6', \
+  0.3 '#a7cbe0', \
+  0.4 '#d9e7f1', \
+  0.5 '#f9f8f9', \
+  0.6 '#f8e0cf', \
+  0.7 '#ebb193', \
+  0.8 '#cc6e5b', \
+  0.9 '#a92c34', \
+  1.0 '#691124')
+
+unset colorbox
+
+# -------------------------------------------------------------------
+# Data series: distinct colours + point shapes so the figure stays
+# interpretable in greyscale.
+#   pt 7  ● | pt 9  ▲ | pt 5  ■ | pt 11 ▼ | pt 13 ◆
+# -------------------------------------------------------------------
+set style line 1  pt 7  ps 0.5 lt 1 lc rgb '#143568' lw 1.5  # navy
+set style line 2  pt 9  ps 0.5 lt 1 lc rgb '#3a6daf' lw 1.5  # steel blue
+set style line 3  pt 5  ps 0.5 lt 1 lc rgb '#5f99c6' lw 1.5  # light blue
+set style line 4  pt 11 ps 0.5 lt 1 lc rgb '#cc6e5b' lw 1.5  # terracotta
+set style line 5  pt 13 ps 0.5 lt 1 lc rgb '#a92c34' lw 1.5  # crimson
+
+# Extended series (for figures requiring more than five datasets)
+set style line 6  pt 7  ps 0.5 lt 1 lc rgb '#691124' lw 1.5  # deep wine
+set style line 7  pt 9  ps 0.5 lt 1 lc rgb '#a7cbe0' lw 1.5  # pale blue
+set style line 8  pt 5  ps 0.5 lt 1 lc rgb '#ebb193' lw 1.5  # pale peach
+
+# -------------------------------------------------------------------
+# Auxiliary styles (shared numbering across all house palettes)
+# -------------------------------------------------------------------
+set style line 100 pt 1 ps 1.2 dt 2 lc rgb 'gray50' lw 1.5  # dashed grey guide line
+set style line 101 pt 9 ps 0.7 lt 1 lc rgb 'black'  lw 1.5  # solid black fit / theory

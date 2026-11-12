@@ -1,0 +1,67 @@
+#!/usr/bin/env gnuplot
+
+load "nature.journal"
+load "bluegold.colour"   # house default; a sequential scheme (viridis, magma) also suits a sweep
+
+set output "mvstime.pdf"
+
+set xlabel "Time (ps)"
+set ylabel "Normalised Magnetisation ({/Times-New-Roman-Italic M}/{/Times-New-Roman-Italic M}_{/Times-New-Roman 0})" \
+           offset 0.0, 0
+set format y "%4.1f"
+
+xmin = -0.45
+xmax =  5.45
+ymin = -0.195
+ymax =  1.495
+
+set ytics 0, 0.5, 1
+#set xzeroaxis ls 100
+
+
+# 'reverse' places the sample (symbol/line) to the right of the label text.
+# Top right is clear: the fast demagnetisation dip is early (t < 1 ps) and the
+# curves plateau below the legend for the rest of the trace.
+#set key top right reverse Left maxrows 5 spacing 1.2
+# Name the swept quantity + unit once as the key heading; entries are then the
+# bare values, keeping the legend compact without a long overflowing label.
+set key top right maxrows 3 spacing 1.2 title "Laser fluence (mJ/cm^2)"
+
+set border 3
+
+
+#---------------------------------------------------------------------------
+# Laser pulse envelope. p(x) is a fixed Gaussian drawn as a visual guide to
+# mark the pump arrival — it is NOT fitted to the data.
+#---------------------------------------------------------------------------
+
+set samples 1000
+
+sigma = 0.05                       # pulse width (ps)
+A     = 0.5                        # envelope height (arb., for display only)
+x0    = 0.15                       # pulse centre (ps)
+p(x)  = A*exp(-(x-x0)*(x-x0)/(2.0*sigma*sigma))
+
+#---------------------------------------------------------------------------
+# Data normalisation and time origin (named to avoid magic numbers below).
+#---------------------------------------------------------------------------
+msat = 0.805                       # saturation value the raw m column (col 4)
+                                   # is normalised against
+t0   = 2.0e-12                     # pump arrival; shift so t = 0 at the pulse (s)
+
+#---------------------------------------------------------------------------
+# Plot: one line per fluence, each carrying a legend entry, in ascending order
+# (ls 1..5). The swept quantity + unit is named once in the key heading above,
+# so the entries are just the bare values. The grey pulse envelope is
+# auxiliary and carries notitle.
+#---------------------------------------------------------------------------
+plot [xmin:xmax][ymin:ymax] \
+  "output2.txt"  using (($1-t0)*1.0e12):($4/msat) ev 5 w l ls 1 ti "2", \
+  "output6.txt"  using (($1-t0)*1.0e12):($4/msat) ev 5 w l ls 2 ti "6", \
+  "output10.txt" using (($1-t0)*1.0e12):($4/msat) ev 5 w l ls 3 ti "10", \
+  "output20.txt" using (($1-t0)*1.0e12):($4/msat) ev 5 w l ls 4 ti "20", \
+  "output30.txt" using (($1-t0)*1.0e12):($4/msat) ev 5 w l ls 5 ti "30", \
+  x > -0.3 ? (x < 5 ? p(x) : 1/0 ) : 1/0 w filledcurves lc rgb "#b0a5a5" notitle
+
+
+  

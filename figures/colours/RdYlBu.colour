@@ -1,0 +1,51 @@
+#===========================================================================
+#  RdYlBu.colour  --  Red-Yellow-Blue diverging palette for gnuplot
+#
+#  ColorBrewer RdYlBu: red at the low end, pale yellow centre, blue at the
+#  high end. Designed for diverging data with a meaningful midpoint (e.g. a
+#  signed deviation from zero). Print-safe and broadly colour-vision friendly.
+#
+#  Reference: Brewer, colorbrewer2.org (RdYlBu, 9-class).
+#
+#  Best for maps / pm3d of two-sided quantities. For categorical line series
+#  the discrete styles below skip the pale centre; note that diverging schemes
+#  are not ideal for unordered categories -- prefer bluegold or viridis there.
+#
+#  Load after the journal style:
+#    load "RdYlBu.colour"
+#===========================================================================
+
+# Full diverging palette for pm3d colour maps / surfaces (red -> blue).
+set palette defined ( \
+  0.000 '#D73027', \
+  0.125 '#F46D43', \
+  0.250 '#FDAE61', \
+  0.375 '#FEE090', \
+  0.500 '#FFFFBF', \
+  0.625 '#E0F3F8', \
+  0.750 '#ABD9E9', \
+  0.875 '#74ADD1', \
+  1.000 '#4575B4')
+
+unset colorbox
+
+# -------------------------------------------------------------------
+# Data series across the diverging ramp, skipping the pale centre.
+#   pt 7  ● | pt 9  ▲ | pt 5  ■ | pt 11 ▼ | pt 13 ◆
+# -------------------------------------------------------------------
+set style line 1  pt 7  ps 0.5 lt 1 lc rgb '#D73027' lw 1.5  # red
+set style line 2  pt 9  ps 0.5 lt 1 lc rgb '#F46D43' lw 1.5  # orange
+set style line 3  pt 5  ps 0.5 lt 1 lc rgb '#FDAE61' lw 1.5  # amber
+set style line 4  pt 11 ps 0.5 lt 1 lc rgb '#74ADD1' lw 1.5  # light blue
+set style line 5  pt 13 ps 0.5 lt 1 lc rgb '#4575B4' lw 1.5  # blue
+
+# Extended series (for figures requiring more than five datasets)
+set style line 6  pt 7  ps 0.5 lt 1 lc rgb '#A50026' lw 1.5  # dark red
+set style line 7  pt 9  ps 0.5 lt 1 lc rgb '#ABD9E9' lw 1.5  # pale blue
+set style line 8  pt 5  ps 0.5 lt 1 lc rgb '#313695' lw 1.5  # dark blue
+
+# -------------------------------------------------------------------
+# Auxiliary styles (shared numbering across all house palettes)
+# -------------------------------------------------------------------
+set style line 100 pt 1 ps 1.2 dt 2 lc rgb 'gray50' lw 1.5  # dashed grey guide line
+set style line 101 pt 9 ps 0.7 lt 1 lc rgb 'black'  lw 1.5  # solid black fit / theory

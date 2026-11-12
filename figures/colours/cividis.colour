@@ -1,0 +1,51 @@
+#===========================================================================
+#  cividis.colour  --  Cividis colour-vision-deficiency optimised palette for gnuplot
+#
+#  A sequential blue -> grey -> yellow ramp designed to look nearly the same to
+#  viewers with and without red-green colour vision deficiency, with linear
+#  lightness. The safest choice when accessibility matters most.
+#
+#  Reference: Nunez, Anderton & Renslow (2018), PLoS ONE 13, e0199239.
+#  Colours sampled from the matplotlib 3.11.2 'cividis' colormap.
+#
+#  Series colours are sampled in [0.0, 0.9] to stay legible on white.
+#
+#  Load after the journal style:
+#    load "cividis.colour"
+#===========================================================================
+
+# Full cividis palette for pm3d colour maps / surfaces.
+set palette defined ( \
+  0.000 '#00224e', \
+  0.111 '#123570', \
+  0.222 '#3b496c', \
+  0.333 '#575d6d', \
+  0.444 '#707173', \
+  0.556 '#8a8678', \
+  0.667 '#a59c74', \
+  0.778 '#c3b369', \
+  0.889 '#e1cc55', \
+  1.000 '#fee838')
+
+unset colorbox
+
+# -------------------------------------------------------------------
+# Data series sampled from cividis at [0.0, 0.9] in equal steps.
+#   pt 7  ● | pt 9  ▲ | pt 5  ■ | pt 11 ▼ | pt 13 ◆
+# -------------------------------------------------------------------
+set style line 1  pt 7  ps 0.5 lt 1 lc rgb '#00224e' lw 1.5
+set style line 2  pt 9  ps 0.5 lt 1 lc rgb '#3c4a6c' lw 1.5
+set style line 3  pt 5  ps 0.5 lt 1 lc rgb '#727274' lw 1.5
+set style line 4  pt 11 ps 0.5 lt 1 lc rgb '#a79d73' lw 1.5
+set style line 5  pt 13 ps 0.5 lt 1 lc rgb '#e5cf52' lw 1.5
+
+# Extended series (for figures requiring more than five datasets)
+set style line 6  pt 7  ps 0.5 lt 1 lc rgb '#585e6d' lw 1.5
+set style line 7  pt 9  ps 0.5 lt 1 lc rgb '#8c8878' lw 1.5
+set style line 8  pt 5  ps 0.5 lt 1 lc rgb '#fee838' lw 1.5
+
+# -------------------------------------------------------------------
+# Auxiliary styles (shared numbering across all house palettes)
+# -------------------------------------------------------------------
+set style line 100 pt 1 ps 1.2 dt 2 lc rgb 'gray50' lw 1.5  # dashed grey guide line
+set style line 101 pt 9 ps 0.7 lt 1 lc rgb 'black'  lw 1.5  # solid black fit / theory

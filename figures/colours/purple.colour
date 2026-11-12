@@ -1,0 +1,50 @@
+#===========================================================================
+#  purple.colour  --  Cream -> purple -> black sequential palette for gnuplot
+#
+#  A warm sequential ramp running pale cream through rose and magenta to deep
+#  indigo and black. Higher chroma than magma; useful when a single-hue-family
+#  "brand" look is wanted. Series colours use the mid-to-dark portion for
+#  contrast on white.
+#
+#  Origin: adapted from the group's "purple" scheme, reformatted to the
+#          house convention.
+#
+#  Load after the journal style:
+#    load "purple.colour"
+#===========================================================================
+
+# Full palette for pm3d colour maps / surfaces (cream -> purple -> black).
+set palette defined ( \
+  0.000 '#FFFFFF', \
+  0.111 '#FEFBD0', \
+  0.222 '#F1D6B2', \
+  0.333 '#DE9A97', \
+  0.444 '#C76685', \
+  0.556 '#95448E', \
+  0.667 '#5C2D8F', \
+  0.778 '#3C1E70', \
+  0.889 '#1E0D3B', \
+  1.000 '#000000')
+
+unset colorbox
+
+# -------------------------------------------------------------------
+# Data series from the mid-to-dark portion (rose -> deep indigo).
+#   pt 7  ● | pt 9  ▲ | pt 5  ■ | pt 11 ▼ | pt 13 ◆
+# -------------------------------------------------------------------
+set style line 1  pt 7  ps 0.5 lt 1 lc rgb '#DE9A97' lw 1.5  # dusty rose
+set style line 2  pt 9  ps 0.5 lt 1 lc rgb '#C76685' lw 1.5  # pink
+set style line 3  pt 5  ps 0.5 lt 1 lc rgb '#95448E' lw 1.5  # magenta-purple
+set style line 4  pt 11 ps 0.5 lt 1 lc rgb '#5C2D8F' lw 1.5  # purple
+set style line 5  pt 13 ps 0.5 lt 1 lc rgb '#3C1E70' lw 1.5  # deep indigo
+
+# Extended series (for figures requiring more than five datasets)
+set style line 6  pt 7  ps 0.5 lt 1 lc rgb '#F1D6B2' lw 1.5  # pale sand
+set style line 7  pt 9  ps 0.5 lt 1 lc rgb '#1E0D3B' lw 1.5  # near-black indigo
+set style line 8  pt 5  ps 0.5 lt 1 lc rgb '#95448E' lw 1.5  # magenta-purple
+
+# -------------------------------------------------------------------
+# Auxiliary styles (shared numbering across all house palettes)
+# -------------------------------------------------------------------
+set style line 100 pt 1 ps 1.2 dt 2 lc rgb 'gray50' lw 1.5  # dashed grey guide line
+set style line 101 pt 9 ps 0.7 lt 1 lc rgb 'black'  lw 1.5  # solid black fit / theory

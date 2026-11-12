@@ -1,0 +1,43 @@
+#===========================================================================
+#  presentation.journal  --  Slide / talk figure style (light background)
+#
+#  For figures shown on projected slides rather than printed in a two-column
+#  journal. Differences from nature.journal:
+#    - Modern humanist sans-serif (Avenir Next) instead of Helvetica
+#    - Larger canvas and larger absolute font, so text stays legible when the
+#      figure is scaled to fill part of a 16:9 slide
+#    - Heavier borders/ticks to survive projector contrast
+#
+#  Avenir Next is a macOS system font; on other systems substitute any clean
+#  sans (e.g. "TeX Gyre Adventor", "Nunito Sans") by editing the font below.
+#
+#  Load at the top of every plotting script:
+#    load "presentation.journal"
+#===========================================================================
+
+# Larger canvas (16 x 11 cm) and font. pdfcairo scales the point size by
+# (canvas_width / 360 pt); at 16 cm (454 pt) the factor is ~1.26, so 16 pt
+# renders at ~20 pt -- comfortably readable when projected.
+set terminal pdfcairo enhanced color font "Avenir Next,16" size 16cm, 11cm \
+    linewidth 1.5
+
+set key top right
+
+# Outward, non-mirrored ticks; slightly longer so they read at distance.
+set tics out nomirror scale 1.5
+set mxtics 2
+set mytics 2
+
+# A touch more margin so larger labels are not clipped.
+set border lw 1.5
+
+# Axis padding (house rule, 2026-11-11): every axis runs 5 % of its length beyond its first and last major
+# tick, the same at both ends, so no tick sits in a corner and no point sits on the axis line. Pass the first
+# and last major tick values; log axes are padded in log space.
+#   set xrange [lpadlo(1,512):lpadhi(1,512)]         # log axis, ticks 1 ... 512   -> [0.707:724]
+#   set yrange [padlo(0,100):padhi(0,100)]           # linear axis, ticks 0 ... 100 -> [-5.6:105.6]
+axpad = 0.05/0.9
+padlo(a,b)  = a - axpad*(b - a)
+padhi(a,b)  = b + axpad*(b - a)
+lpadlo(a,b) = a*(b*1.0/a)**(-axpad)
+lpadhi(a,b) = b*(b*1.0/a)**axpad

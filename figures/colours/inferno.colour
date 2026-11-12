@@ -1,0 +1,51 @@
+#===========================================================================
+#  inferno.colour  --  Inferno perceptually uniform palette for gnuplot
+#
+#  A sequential black -> purple -> red -> yellow ramp from the matplotlib
+#  perceptual family. Like magma but with a hotter, more saturated high end.
+#  Good for intensity and temperature maps.
+#
+#  Reference: Smith & van der Walt (2015), SciPy conference proceedings.
+#  Colours sampled from the matplotlib 3.11.2 'inferno' colormap.
+#
+#  Series colours are sampled in [0.05, 0.85] to stay legible on white.
+#
+#  Load after the journal style:
+#    load "inferno.colour"
+#===========================================================================
+
+# Full inferno palette for pm3d colour maps / surfaces.
+set palette defined ( \
+  0.000 '#000004', \
+  0.111 '#1b0c41', \
+  0.222 '#4a0c6b', \
+  0.333 '#781c6d', \
+  0.444 '#a52c60', \
+  0.556 '#cf4446', \
+  0.667 '#ed6925', \
+  0.778 '#fb9b06', \
+  0.889 '#f7d13d', \
+  1.000 '#fcffa4')
+
+unset colorbox
+
+# -------------------------------------------------------------------
+# Data series sampled from inferno at [0.05, 0.85] in equal steps.
+#   pt 7  ● | pt 9  ▲ | pt 5  ■ | pt 11 ▼ | pt 13 ◆
+# -------------------------------------------------------------------
+set style line 1  pt 7  ps 0.5 lt 1 lc rgb '#07051b' lw 1.5
+set style line 2  pt 9  ps 0.5 lt 1 lc rgb '#57106e' lw 1.5
+set style line 3  pt 5  ps 0.5 lt 1 lc rgb '#a82e5f' lw 1.5
+set style line 4  pt 11 ps 0.5 lt 1 lc rgb '#ea632a' lw 1.5
+set style line 5  pt 13 ps 0.5 lt 1 lc rgb '#fbbe23' lw 1.5
+
+# Extended series (for figures requiring more than five datasets)
+set style line 6  pt 7  ps 0.5 lt 1 lc rgb '#7f1e6c' lw 1.5
+set style line 7  pt 9  ps 0.5 lt 1 lc rgb '#cc4248' lw 1.5
+set style line 8  pt 5  ps 0.5 lt 1 lc rgb '#fcffa4' lw 1.5
+
+# -------------------------------------------------------------------
+# Auxiliary styles (shared numbering across all house palettes)
+# -------------------------------------------------------------------
+set style line 100 pt 1 ps 1.2 dt 2 lc rgb 'gray50' lw 1.5  # dashed grey guide line
+set style line 101 pt 9 ps 0.7 lt 1 lc rgb 'black'  lw 1.5  # solid black fit / theory

@@ -1,0 +1,47 @@
+#===========================================================================
+#  inverted.journal  --  Dark-background variant of the journal style
+#
+#  Same 86 mm single-column geometry and Helvetica typography as
+#  nature.journal, but on a dark grey background with light foreground
+#  (borders, ticks, labels, key text). Intended for figures embedded in
+#  dark slides, posters, or web/dark-mode contexts -- NOT for print journals,
+#  which expect a white background.
+#
+#  Palette note: dark backgrounds swallow the dark end of a palette. Pair this
+#  style with a scheme whose series colours are mid-to-bright -- viridis,
+#  parula, magma or jet read well; the dark navy of bluegold's ls 1 will be
+#  hard to see. See references/colour-schemes.md.
+#
+#  Load at the top of every plotting script:
+#    load "inverted.journal"
+#===========================================================================
+
+# pdfcairo with an explicit dark grey canvas. Same size/font as nature.journal.
+set terminal pdfcairo enhanced color font "Helvetica,11" size 8.6cm, 6.0cm \
+    background rgb "#2b2b2b"
+
+# Light foreground colour used for all structural elements.
+fg = "#e8e8e8"
+
+set border lc rgb fg
+set tics out nomirror textcolor rgb fg
+set mxtics 2
+set mytics 2
+
+# Labels, title and key text in the foreground colour.
+set xlabel textcolor rgb fg
+set ylabel textcolor rgb fg
+set zlabel textcolor rgb fg
+set title  textcolor rgb fg
+set key top right textcolor rgb fg
+
+# Axis padding (house rule, 2026-11-11): every axis runs 5 % of its length beyond its first and last major
+# tick, the same at both ends, so no tick sits in a corner and no point sits on the axis line. Pass the first
+# and last major tick values; log axes are padded in log space.
+#   set xrange [lpadlo(1,512):lpadhi(1,512)]         # log axis, ticks 1 ... 512   -> [0.707:724]
+#   set yrange [padlo(0,100):padhi(0,100)]           # linear axis, ticks 0 ... 100 -> [-5.6:105.6]
+axpad = 0.05/0.9
+padlo(a,b)  = a - axpad*(b - a)
+padhi(a,b)  = b + axpad*(b - a)
+lpadlo(a,b) = a*(b*1.0/a)**(-axpad)
+lpadhi(a,b) = b*(b*1.0/a)**axpad

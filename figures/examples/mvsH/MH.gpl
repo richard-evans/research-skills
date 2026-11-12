@@ -1,0 +1,64 @@
+#!/usr/bin/env gnuplot
+#===========================================================================
+#  MH.gpl  --  Hysteresis loop  M(H) / M_s  vs applied field
+#
+#  Demonstrates the house conventions for a hysteresis figure:
+#    - Shared journal + colour styles loaded by name (via GNUPLOT_LIB)
+#    - Applied field on x (Tesla), normalised magnetisation on y
+#    - Dashed zero-axis guide lines (ls 100) to read off coercivity and
+#      remanence, excluded from the legend
+#    - Symmetric axis limits with a small gap beyond the data
+#    - Static (equilibrium) loop as a line; dynamic run as points
+#    - Direct PDF output via pdfcairo (no EPS conversion)
+#
+#  Run:     GNUPLOT_LIB="../../styles:../../colours" gnuplot MH.gpl
+#  Output:  MH.pdf
+#
+#  Data columns:
+#    static : col 2 = field (T), col 3 = m/m_s   (equilibrium loop)
+#    8nm    : col 3 = field (T), col 4 = m/m_s   (dynamic 8 nm dot)
+#===========================================================================
+
+load "nature.journal"
+load "bluegold.colour"          # house default scheme
+
+set output "MH.pdf"
+
+#---------------------------------------------------------------------------
+# Axis labels: full words, italic variable, mu_0 H in Tesla in round brackets.
+#---------------------------------------------------------------------------
+set xlabel "Applied field, {/Symbol m}_0{/Times-New-Roman-Italic H} (T)"
+set ylabel "Normalised magnetisation ({/Times-New-Roman-Italic M}/{/Times-New-Roman-Italic M}_{/Times-New-Roman s})" \
+           offset 0.5, 0
+set format y "%3.1f"
+
+#---------------------------------------------------------------------------
+# Symmetric limits with a gap beyond the data (field spans -25..25 T).
+# A little extra headroom on y leaves room for the legend.
+#---------------------------------------------------------------------------
+xmin = -27
+xmax =  27
+ymin = -1.15
+ymax =  1.35
+
+#---------------------------------------------------------------------------
+# Zero-axis guide lines. For a hysteresis loop these let the reader read off
+# the coercive field (x-intercepts) and remanence (y-intercepts). They are
+# auxiliary, so notitle keeps them out of the legend.
+#---------------------------------------------------------------------------
+set xzeroaxis ls 100
+set yzeroaxis ls 100
+
+set ytics -1, 0.5, 1
+set mxtics 2
+
+# Loop occupies the centre; place the legend top-left where it is clear.
+set key top left maxrows 2 spacing 1.2
+
+#---------------------------------------------------------------------------
+# Plot: equilibrium loop as a continuous line, dynamic run as points on top.
+# Every distinct dataset carries a legend entry.
+#---------------------------------------------------------------------------
+plot [xmin:xmax][ymin:ymax] \
+  "static" using 2:3            with lines  ls 1 title "Static (equilibrium)", \
+  "8nm"    using 3:4 every 10   with points ls 4 title "Dynamic, 8 nm dot"

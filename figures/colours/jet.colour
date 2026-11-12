@@ -1,0 +1,49 @@
+#===========================================================================
+#  jet.colour  --  Classic "jet" rainbow palette for gnuplot
+#
+#  Jet is the legacy MATLAB rainbow (blue -> cyan -> green -> yellow -> red).
+#
+#  WARNING: jet is NOT perceptually uniform. It introduces false luminance
+#  banding (a bright cyan/yellow ridge), is unreliable under colour vision
+#  deficiency, and prints poorly in greyscale. Prefer viridis, parula, or
+#  magma for anything quantitative. Provided for compatibility with older
+#  figures and when a referee/collaborator specifically requests it.
+#
+#  Load after the journal style:
+#    load "jet.colour"
+#===========================================================================
+
+# Full jet palette for pm3d colour maps / surfaces.
+set palette defined ( \
+  0.000 '#000080', \
+  0.125 '#0000ff', \
+  0.250 '#0080ff', \
+  0.375 '#00ffff', \
+  0.500 '#80ff80', \
+  0.625 '#ffff00', \
+  0.750 '#ff8000', \
+  0.875 '#ff0000', \
+  1.000 '#800000')
+
+unset colorbox
+
+# -------------------------------------------------------------------
+# Data series sampled across jet (blue -> red).
+#   pt 7  ● | pt 9  ▲ | pt 5  ■ | pt 11 ▼ | pt 13 ◆
+# -------------------------------------------------------------------
+set style line 1  pt 7  ps 0.5 lt 1 lc rgb '#0000cd' lw 1.5  # blue
+set style line 2  pt 9  ps 0.5 lt 1 lc rgb '#00a5e0' lw 1.5  # cyan-blue
+set style line 3  pt 5  ps 0.5 lt 1 lc rgb '#35b035' lw 1.5  # green
+set style line 4  pt 11 ps 0.5 lt 1 lc rgb '#ff9000' lw 1.5  # orange
+set style line 5  pt 13 ps 0.5 lt 1 lc rgb '#d40000' lw 1.5  # red
+
+# Extended series (for figures requiring more than five datasets)
+set style line 6  pt 7  ps 0.5 lt 1 lc rgb '#000080' lw 1.5  # navy
+set style line 7  pt 9  ps 0.5 lt 1 lc rgb '#00cccc' lw 1.5  # cyan
+set style line 8  pt 5  ps 0.5 lt 1 lc rgb '#800000' lw 1.5  # dark red
+
+# -------------------------------------------------------------------
+# Auxiliary styles (shared numbering across all house palettes)
+# -------------------------------------------------------------------
+set style line 100 pt 1 ps 1.2 dt 2 lc rgb 'gray50' lw 1.5  # dashed grey guide line
+set style line 101 pt 9 ps 0.7 lt 1 lc rgb 'black'  lw 1.5  # solid black fit / theory

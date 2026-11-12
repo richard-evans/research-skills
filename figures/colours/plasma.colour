@@ -1,0 +1,51 @@
+#===========================================================================
+#  plasma.colour  --  Plasma perceptually uniform palette for gnuplot
+#
+#  A sequential dark-blue -> purple -> orange -> yellow ramp from the matplotlib
+#  perceptual family. Brighter and more saturated than viridis, with no
+#  near-black low end.
+#
+#  Reference: Smith & van der Walt (2015), SciPy conference proceedings.
+#  Colours sampled from the matplotlib 3.11.2 'plasma' colormap.
+#
+#  Series colours are sampled in [0.0, 0.85] to stay legible on white.
+#
+#  Load after the journal style:
+#    load "plasma.colour"
+#===========================================================================
+
+# Full plasma palette for pm3d colour maps / surfaces.
+set palette defined ( \
+  0.000 '#0d0887', \
+  0.111 '#46039f', \
+  0.222 '#7201a8', \
+  0.333 '#9c179e', \
+  0.444 '#bd3786', \
+  0.556 '#d8576b', \
+  0.667 '#ed7953', \
+  0.778 '#fb9f3a', \
+  0.889 '#fdca26', \
+  1.000 '#f0f921')
+
+unset colorbox
+
+# -------------------------------------------------------------------
+# Data series sampled from plasma at [0.0, 0.85] in equal steps.
+#   pt 7  ● | pt 9  ▲ | pt 5  ■ | pt 11 ▼ | pt 13 ◆
+# -------------------------------------------------------------------
+set style line 1  pt 7  ps 0.5 lt 1 lc rgb '#0d0887' lw 1.5
+set style line 2  pt 9  ps 0.5 lt 1 lc rgb '#6f00a8' lw 1.5
+set style line 3  pt 5  ps 0.5 lt 1 lc rgb '#b7318a' lw 1.5
+set style line 4  pt 11 ps 0.5 lt 1 lc rgb '#e87059' lw 1.5
+set style line 5  pt 13 ps 0.5 lt 1 lc rgb '#feba2c' lw 1.5
+
+# Extended series (for figures requiring more than five datasets)
+set style line 6  pt 7  ps 0.5 lt 1 lc rgb '#9613a1' lw 1.5
+set style line 7  pt 9  ps 0.5 lt 1 lc rgb '#d35171' lw 1.5
+set style line 8  pt 5  ps 0.5 lt 1 lc rgb '#f0f921' lw 1.5
+
+# -------------------------------------------------------------------
+# Auxiliary styles (shared numbering across all house palettes)
+# -------------------------------------------------------------------
+set style line 100 pt 1 ps 1.2 dt 2 lc rgb 'gray50' lw 1.5  # dashed grey guide line
+set style line 101 pt 9 ps 0.7 lt 1 lc rgb 'black'  lw 1.5  # solid black fit / theory

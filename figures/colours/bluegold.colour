@@ -1,0 +1,55 @@
+#===========================================================================
+#  bluegold.colour  --  Blue-Gold diverging palette for gnuplot  [DEFAULT]
+#
+#  The house default scheme. A diverging blue -> gold ramp: deep navy and
+#  steel blues at the low end, warm golds and browns at the high end, with a
+#  pale neutral centre. Works well for two-sided quantities (e.g. positive /
+#  negative magnetisation) and gives strongly distinguishable, print-safe
+#  series colours for line and point plots.
+#
+#  Origin: adapted from the group's "BlueGoldSL" scheme
+#          (colorschemedesigner.com), reformatted to the house convention.
+#
+#  For categorical line/point series use the discrete styles (ls 1-5). For
+#  continuous surfaces / maps (pm3d, splot) the full palette is defined below.
+#
+#  Load after the journal style:
+#    load "bluegold.colour"
+#===========================================================================
+
+# Full diverging palette for pm3d colour maps / surfaces (navy -> gold).
+set palette defined ( \
+  0.00 '#04233B', \
+  0.11 '#293E4D', \
+  0.22 '#20547C', \
+  0.33 '#77B1DE', \
+  0.44 '#A9C7DE', \
+  0.55 '#EFD5B2', \
+  0.66 '#EFBD79', \
+  0.77 '#C07F28', \
+  0.88 '#785F3D', \
+  1.00 '#5B3605')
+
+unset colorbox
+
+# -------------------------------------------------------------------
+# Data series: distinct colours + point shapes so the figure stays
+# interpretable in greyscale.
+#   pt 7  ● | pt 9  ▲ | pt 5  ■ | pt 11 ▼ | pt 13 ◆
+# -------------------------------------------------------------------
+set style line 1  pt 7  ps 0.5 lt 1 lc rgb '#04233B' lw 1.5  # dark navy
+set style line 2  pt 9  ps 0.5 lt 1 lc rgb '#20547C' lw 1.5  # steel blue
+set style line 3  pt 5  ps 0.5 lt 1 lc rgb '#3C7DB5' lw 1.5  # light blue
+set style line 4  pt 11 ps 0.5 lt 1 lc rgb '#D99C3D' lw 1.5  # gold
+set style line 5  pt 13 ps 0.5 lt 1 lc rgb '#8A5A1A' lw 1.5  # dark gold / brown
+
+# Extended series (for figures requiring more than five datasets)
+set style line 6  pt 7  ps 0.5 lt 1 lc rgb '#77B1DE' lw 1.5  # pale blue
+set style line 7  pt 9  ps 0.5 lt 1 lc rgb '#EFBD79' lw 1.5  # pale gold
+set style line 8  pt 5  ps 0.5 lt 1 lc rgb '#5B3605' lw 1.5  # deep brown
+
+# -------------------------------------------------------------------
+# Auxiliary styles (shared numbering across all house palettes)
+# -------------------------------------------------------------------
+set style line 100 pt 1 ps 1.2 dt 2 lc rgb 'gray50' lw 1.5  # dashed grey guide line
+set style line 101 pt 9 ps 0.7 lt 1 lc rgb 'black'  lw 1.5  # solid black fit / theory

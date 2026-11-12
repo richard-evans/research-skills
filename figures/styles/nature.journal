@@ -1,0 +1,47 @@
+#===========================================================================
+#  nature.journal  --  Gnuplot terminal and layout settings for two-column
+#                      journal figures (PRL / PRB / Nature family)
+#
+#  Encodes the conventions described in "The art of scientific figures":
+#    - PDF output directly via the pdfcairo terminal (no EPS conversion)
+#    - Helvetica font for legibility at reduced sizes
+#    - Figure dimensions matching a single journal column (86 mm wide)
+#    - Outward tick marks; minor ticks; no mirroring on opposite axis
+#
+#  Load at the top of every plotting script:
+#    load "path/to/nature.journal"
+#===========================================================================
+
+# pdfcairo produces PDF directly using the Cairo graphics library.
+# Enhanced mode enables subscripts, superscripts, and special characters.
+# Font size (8 pt) matches the body text of a typical two-column journal
+# at the final printed figure size, so no scaling compensation is needed.
+# Dimensions: PRL single-column width = 86 mm; height at aspect ratio 0.70.
+# Font size note: pdfcairo scales the specified size by (canvas_width / 360),
+# where 360 pt is the terminal's internal reference width. For an 8.6 cm canvas
+# (243 pt), the scale factor is 243/360 = 0.675, so specifying 11 pt renders
+# at 11 × 0.675 ≈ 7.4 pt — matching matplotlib's 7 pt absolute output.
+set terminal pdfcairo enhanced color font "Helvetica,11" size 8.6cm, 6.0cm
+
+# Default legend position. Override per-script when data occupy top-right.
+set key top right
+
+# Outward tick marks cannot intersect data near the axes. nomirror
+# suppresses the duplicate ticks on the top and right axes.
+set tics out nomirror
+
+# Minor ticks at the midpoint between major ticks allow more precise value
+# estimation without additional numerical labels.
+set mxtics 2
+set mytics 2
+
+# Axis padding (house rule, 2026-11-11): every axis runs 5 % of its length beyond its first and last major
+# tick, the same at both ends, so no tick sits in a corner and no point sits on the axis line. Pass the first
+# and last major tick values; log axes are padded in log space.
+#   set xrange [lpadlo(1,512):lpadhi(1,512)]         # log axis, ticks 1 ... 512   -> [0.707:724]
+#   set yrange [padlo(0,100):padhi(0,100)]           # linear axis, ticks 0 ... 100 -> [-5.6:105.6]
+axpad = 0.05/0.9
+padlo(a,b)  = a - axpad*(b - a)
+padhi(a,b)  = b + axpad*(b - a)
+lpadlo(a,b) = a*(b*1.0/a)**(-axpad)
+lpadhi(a,b) = b*(b*1.0/a)**axpad

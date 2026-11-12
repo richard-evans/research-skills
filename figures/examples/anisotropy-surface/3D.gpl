@@ -1,0 +1,123 @@
+#!/usr/bin/env gnuplot
+#===========================================================================
+#  3D.gpl  --  3D anisotropy energy surface E(phi, theta)
+#
+#  Demonstrates the house technique for a publication 3D colour surface:
+#  render the coloured surface once as a RASTER image and composite crisp
+#  VECTOR axes, ticks, labels and mesh on top. A vector `pm3d` surface embeds
+#  thousands of coloured quads — large files that are slow to open in a PDF
+#  viewer or typeset into a paper. Rasterising the colour to a single embedded
+#  image keeps the file small and fast while the axes/text stay sharp.
+#
+#  Two passes, no external tools (all done inside gnuplot):
+#    Pass 1  pngcairo : colour pm3d surface only -> surface.png
+#    Pass 2  pdfcairo : multiplot — the PNG as a full-canvas background image,
+#                       then a splot of the box + ticks + labels + wireframe
+#                       mesh on top -> 3D.pdf
+#
+#  Alignment: both passes use the SAME view, ranges and margins so the 3D box
+#  projects to the same place. Pass 1 draws its annotations in white (invisible
+#  on the white canvas) purely to reserve identical margins; the pinned left
+#  margin (LM) leaves room for the y-axis label. The background image is shown
+#  across the full canvas (screen 0..1), so the surface lands exactly under the
+#  vector axes. Keep the PNG aspect ratio equal to the PDF's (1290:900 = 8.6:6).
+#
+#  Run:     GNUPLOT_LIB="../../styles:../../colours" gnuplot 3D.gpl
+#  Output:  3D.pdf   (final figure)   +   surface.png (raster layer, reused)
+#===========================================================================
+
+#---------------------------------------------------------------------------
+# Physics: magnetocrystalline (cubic, kc) + shape (uniaxial, ku) anisotropy
+# energy of a magnetic nanoparticle, plotted relative to the E(0,0) minimum
+# and converted to kJ m^-3. Angles: phi = rotational (x), theta = azimuthal (y).
+#---------------------------------------------------------------------------
+V     = 5.9206919e-28              # cell volume (m^3)
+N     = 24                         # atoms per cell
+scale = N/(1000*V)                 # J/atom -> kJ m^-3
+kc    = -2.8369982e-25             # cubic anisotropy (J/atom)
+ku    = 0.5*6.5597418E-24          # shape/uniaxial term (J/atom)
+Nxx   = 0.333333
+Nzz   = 0.333333
+c(t)  = cos(t)
+s(t)  = sin(t)
+E(t,p) = -0.5*kc*((c(t)*s(p))**4 + (s(t)*s(p))**4 + (c(p))**4) \
+         - (Nxx-Nzz)*ku*(c(p)**2)
+f(x,y) = (E(x,y) - E(0,0))*scale
+
+#---------------------------------------------------------------------------
+# Shared geometry and annotation — identical in both passes for alignment.
+#---------------------------------------------------------------------------
+set view 57, 325                   # elevation, azimuth
+set xyplane at -5.5                # drop the floor below the surface
+set xtics ("0" 0,"{/Symbol p}/2" pi/2.,"{/Symbol p}" pi, \
+           "3{/Symbol p}/2" 3.*pi/2.,"2{/Symbol p}" 2.*pi) out
+set ytics ("0" 0,"{/Symbol p}/4" pi/4.,"{/Symbol p}/2" pi/2., \
+           "3{/Symbol p}/4" 3.*pi/4.,"{/Symbol p}" pi) out
+set ztics -5, 1, 0
+set border 4095                    # full 3D box (all 12 edges)
+
+LM  = 0.20                         # pinned left margin (both passes): room for
+                                   # the y-axis label, which gnuplot's 3D
+                                   # auto-margin does not fully protect.
+WPX = 1290                         # PNG width  (px)  ] aspect 1290:900
+HPX = 900                          # PNG height (px)  ] = 8.6:6.0 cm canvas
+
+#===========================================================================
+# PASS 1 — colour surface to a raster PNG.
+# Annotations are drawn white (invisible on white) only to reserve the same
+# margins the vector pass will use.
+#===========================================================================
+set terminal pngcairo enhanced font "Helvetica,11" size WPX, HPX
+set output "surface.png"
+
+load "bluegold.colour"             # palette (blue low energy -> gold high)
+unset colorbox
+unset key
+set lmargin at screen LM
+set border 4095 lc rgb "white"
+set xtics textcolor rgb "white"
+set ytics textcolor rgb "white"
+set ztics textcolor rgb "white"
+set xlabel "Rotational angle, {/Symbol f} (rad)" textcolor rgb "white"
+set ylabel "Azimuthal angle, {/Symbol q} (rad)"  textcolor rgb "white"
+set zlabel "Energy (kJ m^{-3})" rotate           textcolor rgb "white"
+
+set pm3d depthorder                # correct front-to-back quad ordering
+set isosamples 60                  # fine grid -> smooth colour
+splot [0:2*pi][0:pi] f(x,y) with pm3d notitle
+unset output
+
+#===========================================================================
+# PASS 2 — composite: PNG background + vector axes/mesh, to PDF.
+#===========================================================================
+set terminal pdfcairo enhanced color font "Helvetica,11" size 8.6cm, 6.0cm
+set output "3D.pdf"
+
+set multiplot
+
+  # -- background: the colour surface image across the whole canvas --
+  set lmargin at screen 0; set rmargin at screen 1
+  set bmargin at screen 0; set tmargin at screen 1
+  unset border; unset key; unset tics
+  unset xlabel; unset ylabel; unset zlabel
+  set xrange [0:WPX]; set yrange [0:HPX]
+  plot "surface.png" binary filetype=png with rgbimage
+
+  # -- foreground: box, ticks, labels and wireframe mesh (all vector) --
+  set lmargin at screen LM           # match pass 1; other margins auto
+  unset rmargin; unset bmargin; unset tmargin
+  set border 4095 lc rgb "black"
+  set xtics ("0" 0,"{/Symbol p}/2" pi/2.,"{/Symbol p}" pi, \
+             "3{/Symbol p}/2" 3.*pi/2.,"2{/Symbol p}" 2.*pi) out textcolor rgb "black"
+  set ytics ("0" 0,"{/Symbol p}/4" pi/4.,"{/Symbol p}/2" pi/2., \
+             "3{/Symbol p}/4" 3.*pi/4.,"{/Symbol p}" pi) out textcolor rgb "black"
+  set ztics -5, 1, 0 textcolor rgb "black"
+  # offsets nudge the axis labels clear of the corner tick numbers
+  set xlabel "Rotational angle, {/Symbol f} (rad)" offset  2.0,-0.8 textcolor rgb "black"
+  set ylabel "Azimuthal angle, {/Symbol q} (rad)"  offset -2.3,-1.0 textcolor rgb "black"
+  set zlabel "Energy (kJ m^{-3})" rotate textcolor rgb "black"
+  set hidden3d                       # remove mesh lines behind the surface
+  set isosamples 30                  # coarser mesh reads cleanly over colour
+  splot [0:2*pi][0:pi] f(x,y) with lines lt 1 lw 0.3 lc rgb "black" notitle
+
+unset multiplot

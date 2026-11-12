@@ -1,0 +1,53 @@
+#===========================================================================
+#  viridis.colour  --  Viridis perceptually uniform palette for gnuplot
+#
+#  Viridis is the default matplotlib colormap: a sequential dark-purple ->
+#  blue -> teal -> green -> yellow ramp designed so equal data steps map to
+#  equal steps in perceived lightness. Safe for all forms of colour vision
+#  deficiency and legible in greyscale.
+#
+#  Reference: Smith & van der Walt (2015), SciPy conference proceedings.
+#
+#  Use for sequential quantities and ordered series. Series colours are
+#  sampled in [0.0, 0.85] to avoid the pale yellow high end (poor contrast
+#  on white).
+#
+#  Load after the journal style:
+#    load "viridis.colour"
+#===========================================================================
+
+# Full viridis palette for pm3d colour maps / surfaces.
+set palette defined ( \
+  0.000 '#440154', \
+  0.111 '#482878', \
+  0.222 '#3e4a89', \
+  0.333 '#31688e', \
+  0.444 '#26828e', \
+  0.556 '#1f9e89', \
+  0.667 '#35b779', \
+  0.778 '#6ece58', \
+  0.889 '#b5de2b', \
+  1.000 '#fde725')
+
+unset colorbox
+
+# -------------------------------------------------------------------
+# Data series sampled from viridis at [0.0, 0.85] in equal steps.
+#   pt 7  ● | pt 9  ▲ | pt 5  ■ | pt 11 ▼ | pt 13 ◆
+# -------------------------------------------------------------------
+set style line 1  pt 7  ps 0.5 lt 1 lc rgb '#440154' lw 1.5  # dark purple
+set style line 2  pt 9  ps 0.5 lt 1 lc rgb '#414487' lw 1.5  # indigo
+set style line 3  pt 5  ps 0.5 lt 1 lc rgb '#2a788e' lw 1.5  # teal
+set style line 4  pt 11 ps 0.5 lt 1 lc rgb '#22a884' lw 1.5  # green
+set style line 5  pt 13 ps 0.5 lt 1 lc rgb '#7ad151' lw 1.5  # yellow-green
+
+# Extended series (for figures requiring more than five datasets)
+set style line 6  pt 7  ps 0.5 lt 1 lc rgb '#31688e' lw 1.5  # blue
+set style line 7  pt 9  ps 0.5 lt 1 lc rgb '#6ece58' lw 1.5  # light green
+set style line 8  pt 5  ps 0.5 lt 1 lc rgb '#fde725' lw 1.5  # yellow
+
+# -------------------------------------------------------------------
+# Auxiliary styles (shared numbering across all house palettes)
+# -------------------------------------------------------------------
+set style line 100 pt 1 ps 1.2 dt 2 lc rgb 'gray50' lw 1.5  # dashed grey guide line
+set style line 101 pt 9 ps 0.7 lt 1 lc rgb 'black'  lw 1.5  # solid black fit / theory

@@ -1,0 +1,40 @@
+#===========================================================================
+#  presentation-dark.journal  --  Slide figure style on a dark background
+#
+#  Combines presentation.journal (Avenir Next, large canvas, heavy strokes)
+#  with a dark grey canvas and light foreground, for dark-themed talks.
+#
+#  Palette note: as with inverted.journal, pair with a mid-to-bright scheme
+#  (viridis, parula, magma, jet). See references/colour-schemes.md.
+#
+#  Load at the top of every plotting script:
+#    load "presentation-dark.journal"
+#===========================================================================
+
+set terminal pdfcairo enhanced color font "Avenir Next,16" size 16cm, 11cm \
+    linewidth 1.5 background rgb "#2b2b2b"
+
+# Light foreground colour for all structural elements.
+fg = "#e8e8e8"
+
+set border lw 1.5 lc rgb fg
+set tics out nomirror scale 1.5 textcolor rgb fg
+set mxtics 2
+set mytics 2
+
+set xlabel textcolor rgb fg
+set ylabel textcolor rgb fg
+set zlabel textcolor rgb fg
+set title  textcolor rgb fg
+set key top right textcolor rgb fg
+
+# Axis padding (house rule, 2026-11-11): every axis runs 5 % of its length beyond its first and last major
+# tick, the same at both ends, so no tick sits in a corner and no point sits on the axis line. Pass the first
+# and last major tick values; log axes are padded in log space.
+#   set xrange [lpadlo(1,512):lpadhi(1,512)]         # log axis, ticks 1 ... 512   -> [0.707:724]
+#   set yrange [padlo(0,100):padhi(0,100)]           # linear axis, ticks 0 ... 100 -> [-5.6:105.6]
+axpad = 0.05/0.9
+padlo(a,b)  = a - axpad*(b - a)
+padhi(a,b)  = b + axpad*(b - a)
+lpadlo(a,b) = a*(b*1.0/a)**(-axpad)
+lpadhi(a,b) = b*(b*1.0/a)**axpad

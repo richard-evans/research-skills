@@ -1,0 +1,52 @@
+#===========================================================================
+#  turbo.colour  --  Turbo improved rainbow palette for gnuplot
+#
+#  A rainbow (blue -> cyan -> green -> yellow -> red) ramp designed as a smoother
+#  replacement for jet, also available in MATLAB as 'turbo'. Not uniform in
+#  lightness, but without the false bands of jet. Use only when a rainbow
+#  look is required, for example to match existing figures.
+#
+#  Reference: Mikhailov (2019), Google AI Blog, 'Turbo, an improved rainbow colormap'.
+#  Colours sampled from the matplotlib 3.11.2 'turbo' colormap.
+#
+#  Series colours are sampled in [0.1, 0.9] to stay legible on white.
+#
+#  Load after the journal style:
+#    load "turbo.colour"
+#===========================================================================
+
+# Full turbo palette for pm3d colour maps / surfaces.
+set palette defined ( \
+  0.000 '#30123b', \
+  0.111 '#4661d6', \
+  0.222 '#37a8fa', \
+  0.333 '#1ae4b6', \
+  0.444 '#71fe5f', \
+  0.556 '#c8ef34', \
+  0.667 '#faba39', \
+  0.778 '#f56918', \
+  0.889 '#ca2a04', \
+  1.000 '#7a0403')
+
+unset colorbox
+
+# -------------------------------------------------------------------
+# Data series sampled from turbo at [0.1, 0.9] in equal steps.
+#   pt 7  ● | pt 9  ▲ | pt 5  ■ | pt 11 ▼ | pt 13 ◆
+# -------------------------------------------------------------------
+set style line 1  pt 7  ps 0.5 lt 1 lc rgb '#4559cb' lw 1.5
+set style line 2  pt 9  ps 0.5 lt 1 lc rgb '#19d5cd' lw 1.5
+set style line 3  pt 5  ps 0.5 lt 1 lc rgb '#a4fc3c' lw 1.5
+set style line 4  pt 11 ps 0.5 lt 1 lc rgb '#fea431' lw 1.5
+set style line 5  pt 13 ps 0.5 lt 1 lc rgb '#c32503' lw 1.5
+
+# Extended series (for figures requiring more than five datasets)
+set style line 6  pt 7  ps 0.5 lt 1 lc rgb '#46f884' lw 1.5
+set style line 7  pt 9  ps 0.5 lt 1 lc rgb '#e1dd37' lw 1.5
+set style line 8  pt 5  ps 0.5 lt 1 lc rgb '#920b01' lw 1.5
+
+# -------------------------------------------------------------------
+# Auxiliary styles (shared numbering across all house palettes)
+# -------------------------------------------------------------------
+set style line 100 pt 1 ps 1.2 dt 2 lc rgb 'gray50' lw 1.5  # dashed grey guide line
+set style line 101 pt 9 ps 0.7 lt 1 lc rgb 'black'  lw 1.5  # solid black fit / theory

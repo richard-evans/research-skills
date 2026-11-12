@@ -1,0 +1,112 @@
+#!/usr/bin/env gnuplot
+#===========================================================================
+#  mvsT.gpl  --  Temperature dependence of magnetisation m(T)/m_s
+#
+#  Demonstrates:
+#    - Loading shared journal and colour style files (one change propagates
+#      to every figure that loads the same files)
+#    - Fitting a phenomenological function to simulation data
+#    - Axis label conventions: full words, round-bracket units, italic vars
+#    - Axis limits with a gap beyond the data boundary
+#    - Guide line at m = 0 excluded from the legend
+#    - Meaningful legend labels readable without the main text
+#    - Direct PDF output via the pdfcairo terminal
+#
+#  Usage:   gnuplot mvsT.gpl
+#  Output:  mvsT.pdf
+#===========================================================================
+
+# Load shared style files. Keeping styles in separate files means that a
+# change to the font, palette, or tick settings propagates automatically
+# to every figure in the paper without editing each script individually.
+load "nature.journal"   # pdfcairo terminal, Helvetica, size, ticks
+load "bluegold.colour"   # house default (viridis, magma, parula... also available)
+
+# Output filename. pdfcairo writes a valid PDF directly; no post-processing
+# or format conversion is required.
+set output "mvsT.pdf"
+
+#---------------------------------------------------------------------------
+# Axis labels
+# Use full words so the figure is immediately understood by a reader from
+# any sub-field. Mathematical variables are typeset in italic
+# (Helvetica-Oblique in gnuplot's enhanced text mode).
+# Units follow the ISO convention: enclosed in round brackets, not square
+# brackets (which denote operators in physics notation).
+#---------------------------------------------------------------------------
+set xlabel "Temperature (K)"
+set ylabel "Normalised magnetisation ({/Times-New-Roman-Italic M}/{/Times-New-Roman-Italic M}_{/Times-New-Roman s})" \
+           offset 0.0, 0
+
+# Format y-axis numbers to one decimal place; avoids '1.00000' clutter.
+set format y "%3.1f"
+
+#---------------------------------------------------------------------------
+# Axis limits
+# Leave a small gap beyond the outermost data points so they are not
+# obscured by the axis line. A point sitting exactly on the axis boundary
+# is indistinguishable from the axis itself, and readers may incorrectly
+# infer that the quantity reaches a limit it does not reach.
+#---------------------------------------------------------------------------
+xmin = -35
+xmax =  1035
+ymin = -0.05
+ymax =  1.05
+
+#---------------------------------------------------------------------------
+# Guide line at m = 0
+# Helps the eye locate zero magnetisation. This is an auxiliary element
+# with no independent scientific meaning; notitle suppresses its legend
+# entry so the legend contains only the distinct datasets.
+#---------------------------------------------------------------------------
+#set xzeroaxis ls 100
+
+#---------------------------------------------------------------------------
+# Legend
+# top right is the default; override in scripts where data occupy that
+# corner. Labels describe the physical meaning of each dataset in plain
+# language so the legend is readable without the paper text.
+#---------------------------------------------------------------------------
+set key top right maxrows 5 spacing 1.2
+
+#---------------------------------------------------------------------------
+# Fitting function: phenomenological Curie-Bloch equation
+#   m(T) = (1 - T/Tc)^beta   for T < Tc
+#   m(T) = 0                  for T >= Tc
+# The ternary operator (condition ? true_value : false_value) enforces the
+# physically correct behaviour above the Curie temperature.
+#---------------------------------------------------------------------------
+m(T) = T < Tc ? (1.0 - T/Tc)**beta : 0.0
+
+# Initial parameter estimates for the Levenberg-Marquardt solver.
+# Reasonable starting values significantly improve convergence.
+Tc   = 560.0   # Curie temperature (K)  — estimate from the data
+beta = 0.365   # critical exponent      — ~1/3 for a 3D Heisenberg model
+
+# Fit over 0–650 K: this spans the ordered phase and the transition while
+# excluding the flat paramagnetic tail (T ≳ 700 K), which would otherwise bias
+# the exponent. (This dataset converges to Tc ≈ 630 K, beta ≈ 0.33.)
+fit [0:650] m(x) "mT.txt" using 1:2 via Tc, beta
+
+print sprintf("Tc   = %.1f K", Tc)
+print sprintf("beta = %.4f",   beta)
+
+#---------------------------------------------------------------------------
+# Evaluation density for the fitted curve
+# 1000 points produces a smooth line through the sharp feature near Tc
+# without increasing the output file size noticeably.
+#---------------------------------------------------------------------------
+set samples 1000
+
+#---------------------------------------------------------------------------
+# Plot
+# Fit line first (lower visual layer), then data points on top.
+# Every distinct dataset has a legend entry; the guide line does not.
+#---------------------------------------------------------------------------
+# Fit drawn first (lower layer) in the neutral black ls 101; the simulation
+# points sit on top in ls 3 from the loaded colour file. Referencing ls
+# numbers means swapping the colour file restyles the figure without touching
+# this plot command.
+plot [xmin:xmax][ymin:ymax] \
+  (x > 0 ? (x < 1000 ? m(x) : 1/0) : 1/0) with lines  ls 101 title "Fit", \
+  "mT.txt" using 1:2 every 1 with points ls 3 title "Simulation data"

@@ -1,0 +1,78 @@
+#===========================================================================
+#  magma.colour  --  Magma perceptually uniform palette for gnuplot
+#
+#  Magma is one of four perceptually uniform colormaps introduced in
+#  matplotlib (Viridis, Plasma, Inferno, Magma) designed so that equal
+#  steps in data correspond to equal steps in perceived lightness.  The
+#  palette is also safe for all forms of colour vision deficiency and
+#  prints well in greyscale, since luminance is the primary distinguishing
+#  dimension rather than hue alone.
+#
+#  Reference: Smith & van der Walt (2015) SciPy conference proceedings.
+#             matplotlib.org/stable/users/explain/colors/colormaps.html
+#
+#  For data series the palette is sampled in the range [0.20, 0.80] to
+#  avoid the near-black low end (poor contrast against axes) and the near-
+#  white high end (poor contrast on white backgrounds).
+#
+#  Python equivalent:
+#    import matplotlib.cm as cm, numpy as np
+#    PALETTE = ['#{:02x}{:02x}{:02x}'.format(int(r*255),int(g*255),int(b*255))
+#               for r,g,b,_ in [cm.magma(p) for p in np.linspace(0.20,0.80,5)]]
+#
+#  Load after the journal style:
+#    load "path/to/magma.colour"
+#===========================================================================
+
+# Full magma palette for pm3d colour maps (15 control points, full range)
+set palette defined ( \
+  0.000 '#000003', \
+  0.071 '#0c0926', \
+  0.143 '#221150', \
+  0.214 '#400f73', \
+  0.286 '#5e177f', \
+  0.357 '#7a2281', \
+  0.429 '#972c7f', \
+  0.500 '#b63679', \
+  0.571 '#d3426d', \
+  0.643 '#eb5660', \
+  0.714 '#f8755c', \
+  0.786 '#fd9969', \
+  0.857 '#febb80', \
+  0.929 '#fddc9d', \
+  1.000 '#fbfcbf')
+
+unset colorbox
+
+# -------------------------------------------------------------------
+# Data series sampled from magma at [0.20, 0.80] in equal steps.
+# Each series has a distinct point shape so the figure remains
+# interpretable in greyscale.
+#
+# pt 7  = filled circle        ●
+# pt 9  = filled triangle up   ▲
+# pt 5  = filled square        ■
+# pt 11 = filled triangle down ▼
+# pt 13 = filled diamond       ◆
+# -------------------------------------------------------------------
+# NOTE: ls 1–5 use `lc palette frac`, so they sample the palette DEFINED ABOVE
+# in this file. If a script overrides the palette after loading this file
+# (e.g. `set palette ...` for a heatmap), re-load this file afterwards or the
+# series colours will change. ls 6–8 use fixed hex and are immune.
+
+set style line 1  pt 7  ps 0.5 lt 1 lc palette frac 0.20 lw 1.5  # magma 0.20 — deep purple
+set style line 2  pt 9  ps 0.5 lt 1 lc palette frac 0.35 lw 1.5  # magma 0.35 — purple
+set style line 3  pt 5  ps 0.5 lt 1 lc palette frac 0.50 lw 1.5  # magma 0.50 — deep pink
+set style line 4  pt 11 ps 0.5 lt 1 lc palette frac 0.65 lw 1.5  # magma 0.65 — coral
+set style line 5  pt 13 ps 0.5 lt 1 lc palette frac 0.80 lw 1.5  # magma 0.80 — orange-peach
+
+# Extended series (for figures requiring more than five datasets)
+set style line 6  pt 7  ps 0.5 lt 1 lc rgb '#140e36' lw 1.5  # magma 0.100 — near-black indigo
+set style line 7  pt 9  ps 0.5 lt 1 lc rgb '#fddc9d' lw 1.5  # magma 0.929 — pale cream
+set style line 8  pt 5  ps 0.5 lt 1 lc rgb '#57157e' lw 1.5  # magma 0.280 — mid purple
+
+# -------------------------------------------------------------------
+# Auxiliary styles
+# -------------------------------------------------------------------
+set style line 100 pt 1 ps 1.2 dt 2 lc rgb 'gray50' lw 1.5  # dashed grey guide line
+set style line 101 pt 9 ps 0.7 lt 1 lc rgb 'black'  lw 1.5  # solid black fit/theory
