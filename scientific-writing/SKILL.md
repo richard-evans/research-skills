@@ -8,12 +8,15 @@ description: >-
   from results or notes, tightening an existing draft, writing a single
   section (abstract, introduction, methods, conclusion, figure caption),
   referee responses and cover letters, letters (PRL/APL style) or
-  commentary pieces (News & Views, perspectives). Also use to build a voice
+  commentary pieces (News & Views, perspectives). Also writes book chapters,
+  textbooks and practical guides in a book register (story arc, experience
+  told as memory rather than record). Also use to build a voice
   profile from someone's own published papers. Trigger on: "write/draft a
   paper", "revise/edit my manuscript", "abstract", "introduction", "figure
   caption", "referee response", "reply to reviewers", "cover letter", "in my
   style", "News & Views", "REVTeX", "for PRB / Nature Communications / JACS
-  / ...", "voice profile".
+  / ...", "voice profile", "book chapter", "textbook", "write the chapter",
+  "practical guide", "lecture notes as prose".
 ---
 
 # scientific-writing
@@ -51,10 +54,23 @@ errors.
 - With no profile, write to the discipline conventions and best practice
   alone. Do not imitate the shipped example profile for someone else.
 
+## Choosing a register
+
+- **Article, letter or commentary:** the default. `references/paper-structure.md`
+  gives each shape.
+- **Book** (textbook, practical guide, book chapter, long-form explanatory
+  prose): load `references/book-register.md` and follow its workflow. That
+  means a paragraph-level plan reviewed before any prose, sources mined and then
+  put away, and the author's experience told as memory, not as a dated record.
+  The chapter has one arc that closes the loop, and paragraphs end on
+  consequences with the links in the next opening. Run
+  `scripts/book_checks.py` as well as `voice_profile.py`. Output is Markdown or
+  whatever the book's pipeline takes, not LaTeX, unless asked.
+
 ## Workflow
 
 1. **Identify the task:** new draft, revision, single section, letter or
-   commentary, referee response or cover letter.
+   commentary, book chapter, referee response or cover letter.
 2. **Gather inputs before writing.** Target journal (sets structure,
    spelling and class; see `references/latex-conventions.md`), the results
    (figures, data, key numbers), any draft or outline, and for referee
@@ -108,8 +124,10 @@ ambiguous, ask rather than guess the science.
 | `references/latex-conventions.md` | any `.tex` output |
 | `references/referee-and-cover.md` | referee responses, cover letters |
 | `references/voice-profiles.md` | building or applying a profile |
+| `references/book-register.md` | book chapters, textbooks, practical guides |
 | `profiles/*.md` | writing in a specific author's voice |
 | `scripts/voice_profile.py` | measuring a corpus |
+| `scripts/book_checks.py` | every book-register draft (dates, paths, validation phrases, signpost endings) |
 
 ## Related skills
 

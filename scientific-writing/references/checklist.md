@@ -64,6 +64,8 @@ Work top-down and fix story problems before sentence problems.
       behaviour/behavior, modelling/modeling, centre/center, -ise/-ize).
 - [ ] Section order, abstract format and reference style match the
       journal and `disciplines.md`.
-- [ ] Register matches the piece: article, letter or commentary.
+- [ ] Register matches the piece: article, letter, commentary or book. For a
+      book, also run the book checklist in `book-register.md` section 8 and
+      `scripts/book_checks.py`.
 - [ ] Within the journal's length, figure and abstract limits.
 - [ ] Compiles cleanly with no undefined references.
