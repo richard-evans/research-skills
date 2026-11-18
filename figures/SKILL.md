@@ -58,8 +58,9 @@ to a style file propagates to every figure that loads it.
    as generic columns and confirm the mapping with the user if ambiguous.
 3. **Copy the matching example** from `examples/<type>/` as a starting point
    and adapt: data filenames, `using` columns, axis labels + units, axis
-   limits (5 % beyond the first and last major tick at both ends, via `padlo/padhi` or
-   `lpadlo/lpadhi` from the journal file, see `references/conventions.md`), legend labels, and any fit.
+   limits (padded beyond the first and last major tick: 5 % of the axis on y, the same physical gap on x,
+   via `xpadlo/xpadhi`, `ypadlo/ypadhi` and the log forms from the journal file, see
+   `references/conventions.md`), legend labels, and any fit.
 4. **Choose the style and colour scheme** (defaults below; honour any explicit
    request). Set them via the two `load` lines at the top of the script.
 5. **Render** with `GNUPLOT_LIB` set, producing a PDF.

@@ -31,13 +31,26 @@ set mytics 2
 # A touch more margin so larger labels are not clipped.
 set border lw 1.5
 
-# Axis padding (house rule, 2026-11-11): every axis runs 5 % of its length beyond its first and last major
-# tick, the same at both ends, so no tick sits in a corner and no point sits on the axis line. Pass the first
-# and last major tick values; log axes are padded in log space.
-#   set xrange [lpadlo(1,512):lpadhi(1,512)]         # log axis, ticks 1 ... 512   -> [0.707:724]
-#   set yrange [padlo(0,100):padhi(0,100)]           # linear axis, ticks 0 ... 100 -> [-5.6:105.6]
-axpad = 0.05/0.9
-padlo(a,b)  = a - axpad*(b - a)
-padhi(a,b)  = b + axpad*(b - a)
-lpadlo(a,b) = a*(b*1.0/a)**(-axpad)
-lpadhi(a,b) = b*(b*1.0/a)**axpad
+# Axis padding (house rule, revised 2026-11-18): the y axis runs 5 % of its length beyond its first and
+# last major tick, at both ends. The x axis gets the same physical gap, so as a fraction of its own length
+# it is 5 % x (height/width): 3.75 % on a 4:3 figure. No tick sits in a corner, no point sits on the axis
+# line, and the four gaps match. Pass the first and last major tick values; log axes are padded in log space.
+#   set xrange [xpadlo(0,1000):xpadhi(0,1000)]       # linear x axis, ticks 0 ... 1000
+#   set yrange [ypadlo(0,1):ypadhi(0,1)]             # linear y axis, ticks 0 ... 1
+#   set xrange [xlpadlo(1,512):xlpadhi(1,512)]       # log x axis, ticks 1 ... 512
+# padw/padh hold this canvas's width and height. A script that changes `set terminal ... size`, or draws a
+# multiplot panel of a different shape, sets them to the new width and height before setting ranges.
+pady = 0.05
+padw = 16
+padh = 11
+padspan(p)   = p/(1.0 - 2.0*p)          # gap as a fraction of axis length -> fraction of tick span
+padfx(dummy) = padspan(pady*padh/padw)
+padfy(dummy) = padspan(pady)
+xpadlo(a,b)  = a - padfx(0)*(b - a)
+xpadhi(a,b)  = b + padfx(0)*(b - a)
+ypadlo(a,b)  = a - padfy(0)*(b - a)
+ypadhi(a,b)  = b + padfy(0)*(b - a)
+xlpadlo(a,b) = a*(b*1.0/a)**(-padfx(0))
+xlpadhi(a,b) = b*(b*1.0/a)**padfx(0)
+ylpadlo(a,b) = a*(b*1.0/a)**(-padfy(0))
+ylpadhi(a,b) = b*(b*1.0/a)**padfy(0)

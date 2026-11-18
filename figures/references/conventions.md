@@ -42,12 +42,20 @@ family) but apply broadly.
   axis line (a point on the boundary is indistinguishable from the axis and
   can imply a limit the data do not reach).
 - Use symmetric limits where the quantity is symmetric (e.g. hysteresis field).
-- **Pad every axis 5 % beyond its first and last major tick, the same at both ends** (house rule,
-  2026-11-11). No tick sits in a corner where the axes meet, and the gap matches on x and y and at the
-  bottom/top. Choose the major ticks first, then set the range from them with the helpers in every
-  `*.journal`: `set yrange [padlo(0,100):padhi(0,100)]` (linear), `set xrange [lpadlo(1,512):lpadhi(1,512)]`
-  (log, padded in log space). If data lie beyond the last tick, add a tick rather than an uneven gap.
-  In matplotlib: `pad = 0.05/0.9*(t1 - t0); ax.set_ylim(t0 - pad, t1 + pad)` (in log10 space for log axes).
+- **Pad every axis beyond its first and last major tick by the same physical gap** (house rule,
+  revised 2026-11-18). The y gap is 5 % of the y axis length at each end. The x gap is the same distance,
+  so as a fraction of the x axis it is 5 % x (height/width): 3.75 % on a 4:3 figure, 3.5 % on the
+  86 x 60 mm journal canvas. No tick sits in a corner where the axes meet, and all four gaps match.
+  Choose the major ticks first, then set the range from them with the helpers in every `*.journal`:
+  `set xrange [xpadlo(0,1000):xpadhi(0,1000)]`, `set yrange [ypadlo(0,1):ypadhi(0,1)]`, and
+  `xlpadlo/xlpadhi`, `ylpadlo/ylpadhi` for log axes (padded in log space). The helpers read the canvas
+  size from `padw`/`padh`; a script that changes the terminal size or draws a multiplot panel of another
+  shape sets those first. The canvas aspect stands in for the plot-area aspect; on the examples the two
+  gaps agree to within 5 % (about 0.1 mm). If data lie beyond the last tick, add a tick rather than an
+  uneven gap. If the legend no longer fits inside the padded frame, move it outside
+  (`set key outside top center horizontal`) rather than stretching an axis.
+  In matplotlib, with `w, h` the axes size: `py = 0.05; px = 0.05*h/w`, then for each axis
+  `pad = p/(1 - 2*p)*(t1 - t0); ax.set_xlim(t0 - pad, t1 + pad)` (in log10 space for log axes).
   This is padding of the range, not `set tics offset` (moving tick labels away from the axis is not wanted).
 
 ## Ticks

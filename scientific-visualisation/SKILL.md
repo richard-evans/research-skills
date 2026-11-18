@@ -7,7 +7,7 @@ description: Build scientific/technical diagrams and concept icons with POV-Ray 
 
 This skill packages a set of POV-Ray building blocks and conventions
 developed for a real hero figure (four magnetic ground-state renders plus
-five concept-icon widgets for a grant proposal), refined over several
+a set of concept-icon widgets for a grant proposal), refined over several
 rounds of visual review. Reach for it any time the deliverable is a
 standalone diagram or icon meant to sit in a document someone else will
 read - not a UI, not a web page, a rendered image.
@@ -49,9 +49,9 @@ and grant PDFs actually want.
    subtly wrong (clipped by the camera frame, wrong colour, arrows
    overlapping) with zero errors.
 
-## The five widget templates
+## The four widget templates
 
-`assets/widgets/` has five ready-to-adapt scenes, each a worked example of
+`assets/widgets/` has four ready-to-adapt scenes, each a worked example of
 the building blocks above:
 
 | File | What it shows | Built from |

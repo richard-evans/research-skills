@@ -7,7 +7,7 @@
 #    - Applied field on x (Tesla), normalised magnetisation on y
 #    - Dashed zero-axis guide lines (ls 100) to read off coercivity and
 #      remanence, excluded from the legend
-#    - Symmetric axis limits with a small gap beyond the data
+#    - Symmetric axis limits set from the major ticks (xpadlo/ypadlo ...)
 #    - Static (equilibrium) loop as a line; dynamic run as points
 #    - Direct PDF output via pdfcairo (no EPS conversion)
 #
@@ -33,13 +33,15 @@ set ylabel "Normalised magnetisation ({/Times-New-Roman-Italic M}/{/Times-New-Ro
 set format y "%3.1f"
 
 #---------------------------------------------------------------------------
-# Symmetric limits with a gap beyond the data (field spans -25..25 T).
-# A little extra headroom on y leaves room for the legend.
+# Axis limits: choose the major ticks first, then pad from them (house rule,
+# conventions.md). The field spans -25..25 T, so the outer x ticks are +-30 T.
 #---------------------------------------------------------------------------
-xmin = -27
-xmax =  27
-ymin = -1.15
-ymax =  1.35
+set xtics -30, 10, 30
+set ytics -1, 0.5, 1
+xmin = xpadlo(-30, 30)
+xmax = xpadhi(-30, 30)
+ymin = ypadlo(-1, 1)
+ymax = ypadhi(-1, 1)
 
 #---------------------------------------------------------------------------
 # Zero-axis guide lines. For a hysteresis loop these let the reader read off
@@ -49,11 +51,11 @@ ymax =  1.35
 set xzeroaxis ls 100
 set yzeroaxis ls 100
 
-set ytics -1, 0.5, 1
 set mxtics 2
 
-# Loop occupies the centre; place the legend top-left where it is clear.
-set key top left maxrows 2 spacing 1.2
+# The loop fills the padded frame, so no corner is clear: the legend goes in
+# one row above the plot.
+set key outside top center horizontal maxrows 1 width 1
 
 #---------------------------------------------------------------------------
 # Plot: equilibrium loop as a continuous line, dynamic run as points on top.

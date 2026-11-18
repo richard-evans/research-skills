@@ -7,7 +7,7 @@
 #      to every figure that loads the same files)
 #    - Fitting a phenomenological function to simulation data
 #    - Axis label conventions: full words, round-bracket units, italic vars
-#    - Axis limits with a gap beyond the data boundary
+#    - Axis limits padded from the first and last major ticks
 #    - Guide line at m = 0 excluded from the legend
 #    - Meaningful legend labels readable without the main text
 #    - Direct PDF output via the pdfcairo terminal
@@ -43,15 +43,18 @@ set format y "%3.1f"
 
 #---------------------------------------------------------------------------
 # Axis limits
-# Leave a small gap beyond the outermost data points so they are not
-# obscured by the axis line. A point sitting exactly on the axis boundary
-# is indistinguishable from the axis itself, and readers may incorrectly
-# infer that the quantity reaches a limit it does not reach.
+# Choose the major ticks, then pad the range beyond the first and last tick
+# (xpadlo/ypadlo ... from nature.journal). The gap keeps points off the axis
+# line, where they would be indistinguishable from the axis itself, and keeps
+# ticks out of the corners. The y gap is 5 % of the axis length; the x gap is
+# the same physical distance, so a smaller fraction of the wider x axis.
 #---------------------------------------------------------------------------
-xmin = -35
-xmax =  1035
-ymin = -0.05
-ymax =  1.05
+set xtics 0, 200, 1000
+set ytics 0, 0.2, 1
+xmin = xpadlo(0, 1000)
+xmax = xpadhi(0, 1000)
+ymin = ypadlo(0, 1)
+ymax = ypadhi(0, 1)
 
 #---------------------------------------------------------------------------
 # Guide line at m = 0
