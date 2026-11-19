@@ -1,10 +1,23 @@
-# Paper structure: section-by-section recipes
+# Forms: what changes between a paper, a letter, a commentary and a book
 
-Skeletons for each part of a research paper, with the variants for letters
-and commentary pieces. Combine with `best-practice.md` (story logic), the
-field's section of `disciplines.md`, and the author's profile. Examples are
-from computational physics. Swap in the field's own content and structure
-where `disciplines.md` says it differs.
+Every form uses the same craft (`craft.md`) and the same voice
+(`voice.md`). This file gives each form's shape and the few switches that
+change between them. Examples are from computational physics. Swap in the
+field's own content and structure where `disciplines.md` says it differs.
+
+| | Article or letter | Commentary | Book chapter | Referee response, cover letter |
+|---|---|---|---|---|
+| Reader | specialist, skims title, abstract, figures | intelligent non-specialist | general scientist or engineer, reads in order | editor and referees |
+| Ending | given away in the abstract and introduction | returns to the opening hook | an arc that closes the loop to the opening | the answer first |
+| Author | "we" for findings, passive for procedures | "we" rarely, the authors of the work by name | "I" for the author's own work and judgement, "we" only for author and reader together, rarely | "we" |
+| Evidence | every claim cited or shown | about eight references | experience told, not documented; literature cited where it carries the point | calculation, data or citation |
+| Precision | in the text, captions and methods | none in the text | in captions, tables and boxes; running text memory-like | exact about what changed and where |
+| Lists | none in results or discussion | none | only in boxes and appendices | one item per referee comment |
+| Output | LaTeX | LaTeX or the journal's template | Markdown or the book's pipeline | LaTeX or plain letter |
+
+Referee responses and cover letters are in `referee-and-cover.md`.
+
+# Articles
 
 ## Title
 
@@ -92,7 +105,7 @@ styles. A reader who only sees the figures should follow the argument.
 Each figure is introduced, described, explained and tied to a consequence.
 Never cite a figure without saying what to see in it.
 
-## Letters (PRL, APL, Rapid Communications, short communications)
+# Letters (PRL, APL, Rapid Communications, short communications)
 
 The same story compressed to about four pages.
 
@@ -107,7 +120,7 @@ The same story compressed to about four pages.
 - Details that would break the flow go to supplementary material, cited
   inline.
 
-## Commentary (News & Views, perspectives)
+# Commentary (News & Views, perspectives)
 
 Magazine register for broad journals. No displayed equations, no section
 headings, about eight references.
@@ -124,8 +137,10 @@ headings, about eight references.
 6. **Outlook:** concrete challenges, and a closing sentence that returns
    to the opening hook.
 
-Commentary is the only register where "exciting", rhetorical questions and
+Commentary is the only form where "exciting", rhetorical questions and
 praise for the authors' work ("cleverly exploit") belong.
+
+# Back matter
 
 ## Acknowledgements
 
@@ -136,3 +151,50 @@ computing resources.
 
 Cite generously in the motivation, precisely in technical claims. Cite the
 original work for a specific result, not a review. Cite software and data.
+
+# Book chapters, textbooks and practical guides
+
+Also long-form explanatory prose such as lecture notes written as prose.
+A paper persuades a specialist who skims. A chapter carries a reader who
+chose to read it through an argument from start to finish, and who judges
+it by the quality of the argument and how well it fits their own work.
+
+## Plan before prose
+
+Give the chapter's one-sentence point, its motivation (why this reader
+should care), its arc, and for each paragraph the point, the general idea
+of its opening sentence (which carries the link from the previous one),
+the content, and the consequence it ends on. Get the plan reviewed before
+writing prose. Then mine the sources (`voice.md`, Memory, not record) and
+draft whole paragraphs from the plan.
+
+## Arc
+
+- **OCAR suits most chapters** (`craft.md`). The opening is a hook the
+  reader did not expect, such as a result, an image or a cost. The
+  challenge is the problem in the reader's own terms. The action is the
+  body, and the resolution is a worked example plus a short closing
+  paragraph. ABDCE (action, background, development, climax, ending) suits
+  chapters that open on a scene.
+- **Close the loop.** The last paragraph returns to the opening (the same
+  image, cost or question) and says what has changed. Readers remember
+  the beginnings and ends of chapters.
+- **Sections are small stories**, never a chronicle of what happened in
+  order.
+
+## Switches from the article
+
+- "I" for the author's own work. Reader address follows the book's own
+  rule. Many books avoid "you" in running text and keep imperatives for
+  exercises and how-to boxes.
+- Experience is told as memory (`voice.md`). Running text carries no
+  dates, paths or exact figures that are not the point. Captions stay
+  exact. Toolbox and how-to boxes keep commands, versions and dates.
+  Tables and appendices carry measured comparisons.
+- References are checked and cited where the literature carries the point.
+  They are not a substitute for an argument.
+- Everything in the profile about sentence rhythm, connector rate,
+  punctuation and spelling still holds.
+- Output is Markdown, or whatever the book's pipeline takes, unless LaTeX
+  is asked for. Boxes are fenced with `:::` so that
+  `scripts/prose_checks.py` skips them.

@@ -7,8 +7,11 @@ author's PhD thesis (43 000 words) and for 81 co-authored group papers
 (357 000 words) are shown alongside. Only rates are recorded here, not
 text from the papers.
 
-Use this profile only when writing as this author. It is also a worked
-example of what a profile looks like (`references/voice-profiles.md`).
+This is the skill's default profile. A user with their own profile in
+`profiles/` uses theirs instead. It is also the template for building one
+(`references/voice.md`). The judgement half of the voice (memory, not
+record; endings on consequences; precision where readers expect it) is in
+`references/voice.md` and applies alongside these numbers.
 
 ## The numbers
 
@@ -45,7 +48,7 @@ example of what a profile looks like (`references/voice-profiles.md`).
 - **Demonstrative links:** "This is due to...", "This allows...", "These
   results show..." open about one sentence in 60 and carry the explanation
   step of a results paragraph.
-- **Thesis register** is impersonal (almost no "we"). Papers are not.
+- **The thesis** is impersonal (almost no "we"). Papers are not.
 - **No instructions to the reader.** Advice is given as a statement of
   what is done or what should be done ("Version control should be in place
   from the start"), never as a command, including on web pages and in
@@ -115,7 +118,7 @@ Per 1000 words, as sentence openers:
 - IOP, Nature-family and others: Oxford spelling, -ize with UK -our/-re
   forms (behaviour, modelling, centre).
 
-## Registers
+## Forms
 
 - **Articles:** as above.
 - **Letters:** the same voice compressed. The main result is flagged once
@@ -124,6 +127,10 @@ Per 1000 words, as sentence openers:
 - **Commentary:** no equations, teaching by analogy, gentle surprise ("It
   is perhaps surprising that..."), a few rhetorical questions, open praise
   for the highlighted work, and the only place where "exciting" appears.
+- **Book chapters:** "I" for the author's own work and judgement, where
+  papers have "we". The same sentence numbers, connectors and punctuation.
+  Experience told as memory, with irritation, relief or pleasure stated
+  plainly where it carries the point.
 
 ## Vocabulary
 

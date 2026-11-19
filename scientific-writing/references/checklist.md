@@ -11,6 +11,9 @@ Work top-down and fix story problems before sentence problems.
       implication) and ends on the implication.
 - [ ] The conclusion returns to the breadth of the introduction's opening.
 - [ ] The last paragraph of the introduction gives away the ending.
+- [ ] *Book:* the chapter has one arc, and its last paragraph returns to
+      its opening.
+- [ ] Each section is a small story, not a catalogue or a chronicle.
 - [ ] Each topic is handled once. Only the central contribution recurs.
 
 ## Paragraphs
@@ -18,8 +21,20 @@ Work top-down and fix story problems before sentence problems.
 - [ ] The first sentence of each paragraph states its topic and the last
       carries its point. Reading only first and last sentences still
       tells the story.
-- [ ] Every results paragraph ends with a consequence, not a bare number.
+- [ ] Every paragraph ends with a consequence, not a bare number or a
+      signpost to the next paragraph. The links sit in the openings.
 - [ ] Sentences link through old-before-new information, not connectors.
+
+## Voice (`voice.md`)
+
+- [ ] The author's experience reads as memory. No dates, paths, run IDs
+      or audit phrases in running text, and no exact numbers that are not
+      the point.
+- [ ] No anecdote carries more than one or two concrete details.
+- [ ] Notes or prompts are quoted only where the wording is the point.
+- [ ] Captions, tables, methods and boxes carry the precision that the
+      running text gave up.
+- [ ] Nothing was invented to make a story read better.
 
 ## Sentences
 
@@ -27,8 +42,8 @@ Work top-down and fix story problems before sentence problems.
 - [ ] Claims calibrated in both directions: strong words only where the
       data earn them, hedges only on interpretation, no double hedges.
 - [ ] Concrete subjects and verbs, no stacks of nominalisations.
-- [ ] Voice matches the profile and discipline ("we" against passive,
-      sentence length and spread, connector rate).
+- [ ] Voice matches the profile and discipline ("we" against passive, or
+      "I" in a book; sentence length and spread; connector rate).
 
 ## AI tells (`ai-tells.md`)
 
@@ -44,6 +59,10 @@ Work top-down and fix story problems before sentence problems.
       with the profile (`ai-tells.md`, Measure before handing back). Fix
       every imperative sentence, every colon-introduced list, every
       "Each X has a Y" summary and any rate more than twice the profile's.
+- [ ] Required: run `scripts/prose_checks.py` on the draft. Fix every
+      signpost ending, audit phrase, path and stray date, and read the
+      list of last sentences on its own. Together they should tell the
+      argument.
 - [ ] If the draft was built from notes, slides or bullet points, reread
       each paragraph that came from a list. It should not still be a list
       with commas.
@@ -64,8 +83,8 @@ Work top-down and fix story problems before sentence problems.
       behaviour/behavior, modelling/modeling, centre/center, -ise/-ize).
 - [ ] Section order, abstract format and reference style match the
       journal and `disciplines.md`.
-- [ ] Register matches the piece: article, letter, commentary or book. For a
-      book, also run the book checklist in `book-register.md` section 8 and
-      `scripts/book_checks.py`.
+- [ ] The form's switches are right (`forms.md`): "we" or "I", where the
+      ending goes, where precision lives, output format.
 - [ ] Within the journal's length, figure and abstract limits.
 - [ ] Compiles cleanly with no undefined references.
+- [ ] A straight read-through finds no join that jolts.

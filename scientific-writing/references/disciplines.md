@@ -1,6 +1,6 @@
 # Discipline conventions
 
-Scientific writing shares one logic (best-practice.md) but its surface
+Scientific writing shares one logic (`craft.md`) but its surface
 differs by field. Decide which section applies from the target journal,
 not the topic. A materials paper in a chemistry journal follows chemistry
 conventions. When a section here and the journal's author guide disagree,
@@ -8,7 +8,7 @@ the author guide wins.
 
 The surest way to calibrate any field is to measure it: run
 `scripts/voice_profile.py` on ten recent papers from the target journal and
-compare the numbers with the draft (`voice-profiles.md`).
+compare the numbers with the draft (`voice.md`).
 
 ## Physics (condensed matter, applied, computational)
 

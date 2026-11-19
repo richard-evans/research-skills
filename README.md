@@ -6,7 +6,7 @@ making publication figures and drawing scientific diagrams.
 
 | Skill | What it does | Needs |
 |---|---|---|
-| [`scientific-writing`](scientific-writing/) | Drafts and revises papers, letters, commentary, referee responses and cover letters. Story-first structure, field conventions, an optional personal voice profile measured from your own papers, and an audit for the habits of generated prose. | Python 3, `pdftotext` (poppler) for profiles, LaTeX for `.tex` output |
+| [`scientific-writing`](scientific-writing/) | Drafts and revises papers, letters, commentary, referee responses, cover letters and book chapters in one voice. Story-first structure, field conventions, a personal voice profile measured from published papers (swap in your own), and an audit for the habits of generated prose. | Python 3, `pdftotext` (poppler) for profiles, LaTeX for `.tex` output |
 | [`figures`](figures/) | Publication-quality 2D figures with gnuplot: journal and presentation styles, perceptual colour schemes, worked examples (hysteresis, M(T) with fit, time series, 3D surface). | gnuplot 6, `pdftoppm` |
 | [`scientific-visualisation`](scientific-visualisation/) | Atoms, crystal structures, vector fields and small concept icons rendered with POV-Ray, with transparent backgrounds for papers and slides. | POV-Ray 3.7 |
 
@@ -26,15 +26,15 @@ abstract").
 
 ## Your own writing voice
 
-`scientific-writing` ships with one example profile, measured from its
-author's first-author papers. To build yours, run
+`scientific-writing` writes by default in the voice of the skill's author,
+measured from their first-author papers. To write in yours, run
 
 ```bash
 python3 scientific-writing/scripts/voice_profile.py my-papers/*.pdf --label me > me.md
 ```
 
 and ask the agent to turn the report into a profile
-(`scientific-writing/references/voice-profiles.md`). The script reports
+(`scientific-writing/references/voice.md`). The script reports
 rates only, never text from the papers.
 
 ## Licence

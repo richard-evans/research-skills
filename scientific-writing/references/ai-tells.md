@@ -73,7 +73,18 @@ reads as generated. Rates are per 1000 words, measured with
   can..."). Vary the construction or split the sentences, even when the
   items are real.
 
-**Converting notes, slides or bullets into prose is where these appear.**
+- **Signpost or stub endings**: a paragraph that closes by naming the
+  next topic ("Colour needs the same care.", "None of it is limited to
+  graphs.", "This matters most where…"). The paragraph ends on its own
+  consequence, and the link moves into the next paragraph's opening
+  (`craft.md`, Flow).
+- **Record instead of memory**: dates, file names, run IDs, exact counts
+  and audit phrases ("my own estimate, November 2026", "as recorded in my
+  notes") in running text that retells what the author did. Generated
+  prose built from logs or transcripts carries them over faithfully, and
+  the result reads as a chronicle (`voice.md`, Memory, not record).
+
+**Converting notes, slides, logs or bullets into prose is where these appear.**
 A slide's grid of "problem: one-line fix" items survives transcription as
 a colon list or a mapping summary. When the source is notes or slides,
 take the content and write the paragraph from scratch in the author's
@@ -137,6 +148,10 @@ with the author's profile, or with the field baseline when there is no
 profile. Any structural rate more than twice the profile's, or any
 imperative sentence in prose, must be fixed. The script prints rates, so
 for a short draft a single instance shows up clearly.
+
+Run `scripts/prose_checks.py` as well. It flags signpost endings, audit
+phrases and record detail, and lists the last sentence of every paragraph
+for a read-through.
 
 ## Grep before handing back
 
