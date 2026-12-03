@@ -54,7 +54,9 @@ Work top-down and fix story problems before sentence problems.
 - [ ] No aphorisms, triplets, drum-roll colons, colon lists, mapping
       summaries, slogans, instructions to the reader or reveals
       (`ai-tells.md`, Structural tells).
-- [ ] Paragraphs do not all share one shape. Sentence lengths vary.
+- [ ] Paragraphs do not all share one shape. Sentence lengths spread like
+      the profile's (standard deviation, share of 30+ word sentences,
+      flat stretches), not merely around the right mean.
 - [ ] Required: run `scripts/voice_profile.py` on the draft and compare
       with the profile (`ai-tells.md`, Measure before handing back). Fix
       every imperative sentence, every colon-introduced list, every

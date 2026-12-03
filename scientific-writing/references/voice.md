@@ -24,8 +24,10 @@ rules stay the same.
   more passive, introduction and conclusions more "we". A book chapter
   uses "I" for the author's own work (`forms.md`).
 - After drafting, run `scripts/voice_profile.py` on the draft and compare
-  it with the profile. Large differences in sentence length, connector
-  rate or the "we"/passive balance are the first things to fix.
+  it with the profile. Large differences in the spread of sentence
+  lengths, connector rate or the "we"/passive balance are the first
+  things to fix. Match the distribution of sentence lengths, not only its
+  mean (`ai-tells.md`, Uniform rhythm).
 - The discipline and journal conventions still win where they conflict
   with the profile (`disciplines.md`).
 

@@ -135,17 +135,37 @@ number is still better.
 ## Uniform rhythm
 
 Generated paragraphs all share one shape (topic sentence, three points,
-wrap-up) and sentences cluster around one length. Published papers mix
-long linear sentences with short declaratives: in the measured corpus the
-middle 80 % of sentences run from 8 to 37 words, and about one in four is
-12 words or fewer.
+wrap-up) and sentences cluster around one length. The usual failure is a
+narrow band: nearly every sentence lands between 15 and 28 words, the long
+tail is missing, and neighbours come out within a few words of each other.
+The fix is the distribution, not a target length. In the author's papers
+(complete sentences only, see the profile) the standard deviation is about
+10 words, one sentence in ten is 12 words or fewer, one in four is 30 or
+more and one in twelve is 40 or more, and neighbouring sentences differ by
+about 9 words.
+
+- Let length follow content. A result with its cause and consequence can
+  run to 40 words in one linear sentence. A definition or a flat result
+  can take eight.
+- Short sentences are not a problem in themselves, and neither are two in
+  a row. What marks generated prose is the absence of spread, not any one
+  length.
+- Do not manufacture variety with fragments or one-line dramatic beats.
+  Lengthen the sentences that are carrying an argument instead, by
+  keeping the cause or condition in the same sentence rather than
+  splitting it off.
 
 ## Measure before handing back
 
 Run `scripts/voice_profile.py` on the draft and compare the "Structures
-that mark generated prose" section, sentence length and the colon rate
-with the author's profile, or with the field baseline when there is no
-profile. Any structural rate more than twice the profile's, or any
+that mark generated prose" section, the sentence-length distribution and
+the colon rate with the author's profile, or with the field baseline when
+there is no profile. For sentence length, compare the spread rather than
+the mean: a standard deviation below about 8 words, fewer than half the
+profile's share of sentences of 30 words or more, or more than a quarter
+of sentences in flat stretches means the draft is too uniform. A
+paragraph-length passage of the author's own prose has about one sentence
+in five in a flat stretch. Any structural rate more than twice the profile's, or any
 imperative sentence in prose, must be fixed. The script prints rates, so
 for a short draft a single instance shows up clearly.
 

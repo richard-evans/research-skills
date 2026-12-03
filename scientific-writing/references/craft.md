@@ -76,8 +76,10 @@ point the opening sets up and the closing paragraph delivers.
   Avoid stacks of nominalizations.
 - **Vary the shape.** Not every paragraph is claim, three supports and a
   link. Some are three sentences long, some tell a story, and some turn on
-  one short sentence ("It did not."). Short sentences carry turns and
-  verdicts where the argument pivots, not as decoration.
+  one short sentence ("It did not."). Sentence length follows content:
+  short where a result or definition is simple, long where a result
+  carries its cause and consequence. Short sentences are never a problem
+  in themselves. A paragraph where every sentence has the same length is.
 - **Roadmaps give the thread, not a contents list.** One or two sentences
   ("from the model to its failure at low temperature and the correction
   that fixes it"). Never "Section 2 describes…, Section 3…, then…".

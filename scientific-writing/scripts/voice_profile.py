@@ -3,7 +3,7 @@
 
 Point it at your own published papers (PDF or plain text) and it reports the
 numbers that the scientific-writing skill uses to match a personal voice:
-sentence length, first-person use, passive rate, punctuation habits, the
+the distribution of sentence lengths, first-person use, passive rate, punctuation habits, the
 connectors that open sentences, hedging, spelling variant, and how often the
 words that mark machine-generated prose appear.
 
@@ -83,6 +83,75 @@ def sentences(text: str):
                 out.append(s.strip())
     return out
 
+# PDF extraction leaves fragments (reference entries, headers, sentences cut
+# at display equations) that look like very short or very long sentences. The
+# length distribution is measured on complete sentences only: capital first,
+# terminal full stop, no citation or page furniture.
+FURNITURE = re.compile(r"Phys\.|Lett\.|Rev\.|J\. |@|http|Downloaded|Publishing|licensed|"
+                       r"VOLUME|\bet al\b|\d{4}\)|, \d+,|IEEE")
+
+
+def complete(s: str) -> bool:
+    s = s.strip()
+    return bool(re.match(r"[A-Z(]", s) and re.search(r"[.?!]\)?$", s)
+                and not FURNITURE.search(s) and not s.isupper()
+                and not re.match(r"^[A-Z][a-z]*,? [A-Z]\.", s))
+
+
+def length_runs(texts):
+    """Word counts of complete sentences, one list per paragraph. An
+    incomplete piece ends the list, so neighbours are true neighbours."""
+    runs = []
+    for t in texts:
+        for para in t.split("\n"):
+            cur = []
+            for s in sentences(para):
+                if complete(s):
+                    cur.append(len(WORD.findall(s)))
+                else:
+                    if cur:
+                        runs.append(cur)
+                    cur = []
+            if cur:
+                runs.append(cur)
+    return runs
+
+
+BANDS = [(1, 12, "12 or fewer"), (13, 19, "13 to 19"), (20, 29, "20 to 29"),
+         (30, 39, "30 to 39"), (40, 999, "40 or more")]
+
+
+def distribution(texts):
+    runs = length_runs(texts)
+    lens = sorted(x for r in runs for x in r)
+    n = len(lens)
+    if n < 2:
+        return {"n": n}
+    pc = lambda q: lens[int(q * (n - 1))]
+    diffs = [abs(a - b) for r in runs for a, b in zip(r, r[1:])]
+    # sentences inside a flat stretch: 4 or more neighbours within 8 words of each other
+    flat = 0
+    for r in runs:
+        i = 0
+        while i < len(r):
+            j = i
+            while j + 1 < len(r) and max(r[i:j + 2]) - min(r[i:j + 2]) <= 8:
+                j += 1
+            if j - i + 1 >= 4:
+                flat += j - i + 1
+                i = j + 1
+            else:
+                i += 1
+    return {
+        "n": n, "mean": statistics.mean(lens), "median": statistics.median(lens),
+        "sd": statistics.pstdev(lens), "p10": pc(0.1), "p90": pc(0.9),
+        "bands": [(lab, sum(a <= x <= b for x in lens) / n) for a, b, lab in BANDS],
+        "adj_median": statistics.median(diffs) if diffs else 0,
+        "adj_close": sum(d <= 5 for d in diffs) / max(len(diffs), 1),
+        "adj_far": sum(d >= 15 for d in diffs) / max(len(diffs), 1),
+        "flat": flat / n,
+    }
+
 # ---------------------------------------------------------------- word lists
 
 CONNECTORS = [
@@ -157,7 +226,6 @@ def profile(texts):
     k = 1000.0 / max(nw, 1)
     lower = " ".join(sents).lower()
     full = " ".join(sents)
-    lens = [len(WORD.findall(s)) for s in sents]
 
     def rate(pattern, flags=re.I):
         return len(re.findall(pattern, full, flags)) * k
@@ -183,11 +251,7 @@ def profile(texts):
 
     return {
         "words": nw, "sentences": len(sents),
-        "len_mean": statistics.mean(lens) if lens else 0,
-        "len_median": statistics.median(lens) if lens else 0,
-        "len_p10": sorted(lens)[len(lens) // 10] if lens else 0,
-        "len_p90": sorted(lens)[9 * len(lens) // 10] if lens else 0,
-        "short_frac": sum(l <= 12 for l in lens) / max(len(lens), 1),
+        "dist": distribution(texts),
         "we": rate(r"\b(we|our|us)\b"),
         "I": rate(r"\bI\b", 0),
         "passive": rate(r"\b(is|are|was|were|been|be|being)\s+(\w+ly\s+)?\w+ed\b"),
@@ -214,10 +278,22 @@ def report(p, label, n_docs):
     L = [f"# Voice profile: {label}", "",
          f"{n_docs} documents, {p['words']:,} words of prose, {p['sentences']:,} sentences. "
          "Rates are per 1000 words unless stated.", "",
-         "## Sentences", "",
-         f"- Length (words): mean {p['len_mean']:.1f}, median {p['len_median']:.0f}, "
-         f"10th–90th percentile {p['len_p10']}–{p['len_p90']}",
-         f"- Short sentences (12 words or fewer): {100 * p['short_frac']:.0f} %",
+         "## Sentence length (complete sentences only)", ""]
+    d = p["dist"]
+    if d["n"] < 2:
+        L += ["- too few complete sentences to measure"]
+    else:
+        L += [f"- {d['n']} sentences: mean {d['mean']:.1f} words, median {d['median']:.0f}, "
+              f"standard deviation {d['sd']:.1f}, 10th to 90th percentile {d['p10']} to {d['p90']}",
+              "- Share of sentences by length: " +
+              ", ".join(f"{lab} {100 * v:.0f} %" for lab, v in d["bands"]),
+              f"- Neighbouring sentences: median difference {d['adj_median']:.0f} "
+              f"word{'' if d['adj_median'] == 1 else 's'}; "
+              f"{100 * d['adj_close']:.0f} % of pairs within 5 words, {100 * d['adj_far']:.0f} % "
+              "differ by 15 or more",
+              f"- Sentences in flat stretches (4 or more neighbours within 8 words "
+              f"of each other): {100 * d['flat']:.0f} %"]
+    L += ["", "## Openers", "",
          f"- Sentences with no opening connector: {100 * p['no_opener']:.0f} %", "",
          "## Voice and punctuation (per 1000 words)", "",
          f"- we/our/us {f(p['we'])}, I {f(p['I'])}, passive constructions {f(p['passive'])}",

@@ -17,9 +17,6 @@ record; endings on consequences; precision where readers expect it) is in
 
 | Measure | First-author | Thesis | Co-authored |
 |---|---|---|---|
-| Mean sentence length (words) | 21.6 | 19.9 | 20.5 |
-| Middle 80 % of sentence lengths | 8 to 37 | 7 to 32 | 7 to 35 |
-| Sentences of 12 words or fewer | 23 % | 25 % | 27 % |
 | Sentences with no opening connector | 86 % | 91 % | 88 % |
 | we/our/us per 1000 words | 4.7 | 0.3 | 7.7 |
 | Passive constructions per 1000 words | 11.6 | 14.1 | 12.5 |
@@ -32,6 +29,28 @@ record; endings on consequences; precision where readers expect it) is in
 | Sentences opening with an instruction | 0.2 % | | 0.1 % |
 | Colon introducing a list, per 1000 words | 0.17 | | 0.24 |
 | "Each X has a Y" summaries, per 1000 words | 0 | | 0.01 |
+
+### Sentence length
+
+Measured on complete sentences only (capital first, full stop last, no
+reference or page fragments), since PDF extraction otherwise inflates
+both tails. The co-authored column here is all 121 co-authored papers in
+the archive (about 18 000 sentences).
+
+| Measure | First-author | Thesis | Co-authored |
+|---|---|---|---|
+| Mean / median (words) | 24.4 / 23 | 22.6 / 22 | 23.6 / 22 |
+| Standard deviation (words) | 10.6 | 8.7 | 11.6 |
+| 10th to 90th percentile | 13 to 37 | 12 to 34 | 11 to 38 |
+| 12 words or fewer | 10 % | 11 % | 14 % |
+| 13 to 19 words | 24 % | 26 % | 25 % |
+| 20 to 29 words | 39 % | 43 % | 36 % |
+| 30 to 39 words | 20 % | 16 % | 17 % |
+| 40 words or more | 8 % | 4 % | 8 % |
+| Median difference between neighbouring sentences | 9 | 7 | 8 |
+| Neighbouring pairs within 5 words of each other | 33 % | 43 % | 34 % |
+| Neighbouring pairs 15 or more words apart | 26 % | 16 % | 26 % |
+| Sentences in flat stretches (4 or more neighbours within 8 words) | 11 % (20 % in runs of 6 or more) | 19 % | 13 % |
 
 ## Voice
 
@@ -62,8 +81,25 @@ record; endings on consequences; precision where readers expect it) is in
 - Main clause first, elaboration trailing in subordinate clauses linked by
   *which* (4.5 per 1000 words), *where* (3.6), *due to* (3.1), *and so*
   (1.0), *leading to*, *arising from*, *allowing*.
-- Median length 20 words, with one sentence in four short (12 words or
-  fewer) for emphasis or to state a result flatly.
+- **The spread is the voice, not the mean.** The median is about 22
+  words, but the standard deviation is half the mean: one sentence in
+  ten is 12 words or fewer, one in four is 30 or more, and one in twelve
+  runs past 40. A draft whose sentences all sit between 15 and 28 words
+  has the right mean and the wrong voice.
+- **Long sentences carry chains of reasoning.** The 30 to 50 word
+  sentence states a result and then trails its cause, condition or
+  consequence through *which*, *where*, *due to* or *and so*. It is
+  linear (main clause first, one idea leading to the next), not stacked
+  with parentheticals, so it stays easy to read at that length.
+- **Short sentences are welcome where they fall naturally**: a flat
+  statement of a result, a definition ("Here X is a normalization
+  constant."), a pivot, a scope statement. They need no special
+  justification, and two in a row is fine. They are not used as
+  decoration or for a dramatic beat.
+- **Neighbours differ.** Adjacent sentences typically differ by about 9
+  words, and a quarter of neighbouring pairs differ by 15 or more. Runs of
+  four or more sentences of near-identical length are uncommon (about one
+  sentence in five sits in one, in paragraph-length passages).
 - The finding goes at the end of the sentence.
 - Parentheses are frequent (10 per 1000 words) for symbols, values,
   abbreviations and short asides. They replace dashes.
