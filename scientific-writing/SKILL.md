@@ -4,17 +4,16 @@ description: >-
   Write, draft, revise and edit scientific prose in clear, story-first
   writing that matches a measured personal voice and the conventions of the
   author's discipline: papers, thesis chapters, letters (PRL/APL style),
-  commentary (News & Views, perspectives), referee responses, cover letters,
-  and book chapters, textbooks and practical guides. Experience is told as
-  memory rather than record, paragraphs end on consequences, and drafts are
-  audited for the habits of generated prose. LaTeX for papers, Markdown for
-  books. Also builds a voice profile from someone's own published papers.
+  commentary (News & Views, perspectives), referee responses and cover
+  letters. Experience is told as memory rather than record, paragraphs end
+  on consequences, and drafts are audited for the habits of generated prose.
+  LaTeX output. Also builds a voice profile from someone's own published
+  papers. Book chapters and practical guides use the book-writing skill.
   Trigger on: "write/draft a paper", "revise/edit my manuscript",
   "abstract", "introduction", "figure caption", "referee response", "reply
   to reviewers", "cover letter", "in my style", "in my voice", "News &
   Views", "REVTeX", "for PRB / Nature Communications / JACS / ...", "voice
-  profile", "book chapter", "textbook", "write the chapter", "practical
-  guide", "lecture notes as prose".
+  profile".
 ---
 
 # scientific-writing

@@ -118,6 +118,11 @@ notes:
   converged small-cell result geometrically rather than resimulating a
   larger system - just verify first that the property genuinely doesn't
   vary from cell to cell in your case.
+- **Spin (magnetic moment) arrows use the standard VAMPIRE dimensions** (`vdc/povray.cpp`), in units of a spin
+  scale S: a shaft through the atom centre from -0.5 S to +0.5 S with radius 0.12 S, and a cone from +0.5 S (base
+  radius 0.2 S) to its tip at +0.8 S. VAMPIRE's default atom sphere radius is 0.3 S (rscale 1.2 against sscale 2.0),
+  so set S = atom radius / 0.3 unless there is a reason not to. Use these instead of `sv_arrow` for spins from
+  simulation data (Richard, 2026-12-04; example `vampire-ii/results/F38-irmn3/make_scene.py`).
 - Crop to a physically meaningful boundary (e.g. one full coordination
   shell/unit motif), not an arbitrary rectangle - the crop itself should
   say something true about the structure.
