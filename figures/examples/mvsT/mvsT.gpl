@@ -36,7 +36,7 @@ set output "mvsT.pdf"
 #---------------------------------------------------------------------------
 set xlabel "Temperature (K)"
 set ylabel "Normalised magnetisation ({/Times-New-Roman-Italic M}/{/Times-New-Roman-Italic M}_{/Times-New-Roman s})" \
-           offset 0.0, 0
+           offset -0.5, 0
 
 # Format y-axis numbers to one decimal place; avoids '1.00000' clutter.
 set format y "%3.1f"

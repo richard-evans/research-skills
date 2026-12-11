@@ -21,7 +21,11 @@ family) but apply broadly.
 
 ## Axis labels
 
-- **Full words**, understandable across sub-fields: "Temperature (K)", not "T".
+- **Full words**, understandable across sub-fields: "Temperature (K)", not "T". An italic symbol may follow
+  the words but is not required.
+- **Every axis label has a unit.** For a dimensionless quantity the normalisation is the unit (house rule,
+  Richard 2026-12-10): "Magnetisation ({M}/{M}_s)", "Exchange stiffness ({A}/{A}_0)", "Energy ({E}/{k}_B{T})",
+  not a bare "Magnetisation". Pure numbers with no normalisation (a probability, a count, a speed-up) need none.
 - **Units in round brackets** `( )`, following ISO — not square brackets
   (which denote operators in physics).
 - **Variables and symbols in Times italic; label text in the journal sans
@@ -35,6 +39,15 @@ family) but apply broadly.
   Helvetica-oblique — same-font italic — so reach for it only when you
   deliberately want the variable in the label's own face rather than Times.)
 - Number format: trim clutter with e.g. `set format y "%3.1f"`.
+- **Clear space between the y-axis label and the tick labels** (house rule, Richard 2026-12-08): at least
+  2.5 mm of white space at printed size between the widest y tick label and the y label (about one character
+  at 11 pt nominal / 7-8 pt printed), clearly more than the gap between the tick labels and the axis. Never pull
+  the label towards the axis: in gnuplot a **positive x offset on `set ylabel` is wrong** (`offset 0.5,0` leaves
+  about 1 mm, which reads as cramped). Use `set ylabel "..." offset -0.5,0` (pdfcairo 11 pt: about 2.5 mm). For a
+  right-hand `y2label` the sign flips (`offset 0.5,0`). With fixed `set lmargin at screen ...`, check that the
+  label still lies inside the canvas: wide tick labels such as 10^{-10} push it out, so widen the left margin
+  rather than shrinking the gap (a label pushed fully off the canvas leaves no trace, so look at every panel).
+  matplotlib: `ax.yaxis.labelpad` of at least 7 pt.
 
 ## Axis limits
 
@@ -60,12 +73,26 @@ family) but apply broadly.
 
 ## Ticks
 
-- **Outward, non-mirrored** (`set tics out nomirror`) so ticks never cross
-  data near the axes and the top/right axes stay clean.
+- **Always outward, non-mirrored** (`set tics out nomirror`, set by every `*.journal`). In a multiplot, `unset
+  xtics`/`unset ytics` (e.g. for an image panel) followed by `set xtics ...` in a later panel restores gnuplot's
+  defaults, ticks IN and mirrored. A `set tics out nomirror` issued while the tics are still unset does nothing,
+  so put the options on the command that turns them back on: `set xtics 0, 200, 1200 out nomirror`,
+  `set ytics 0, 0.2, 1 out nomirror`. Zoom into the top and right axes of the render to confirm. Check every panel of the rendered figure. Outward ticks never cross data near the axes, and the
+  top and right axes stay clean.
 - **Minor ticks** at the midpoint (`set mxtics 2`, `set mytics 2`) for finer
   value estimation without extra labels.
 - **Log axes get the full set of minor ticks**, at 2-9 times each power of ten (`set mytics 10` /
   `set mxtics 10` in gnuplot; `LogLocator(subs=range(2, 10))` in matplotlib), not the midpoint rule above.
+
+## Panel labels
+
+- Multi-panel figures label each panel with a **bare bold lower-case letter, no brackets**: "a", "b", "c", never "(a)".
+- **Larger than the figure text**: 14 pt bold as printed (about 1.3x the base font), placed above the top-left
+  corner of each frame. gnuplot pdfcairo draws text at about 2/3 of its nominal size, so in gnuplot that is
+  `font "Helvetica-Bold,21"`, e.g. `set label 1 "a" at graph -0.2, graph 1.08 font "Helvetica-Bold,21" front`
+  (a nominal 14 there prints at about 9 pt and looks too small: Richard, 2026-12-08). PowerPoint or matplotlib
+  figures use 14 pt directly. Leave room above the frame for the letter (it must not touch the canvas edge). Captions still refer to the panels as (a), (b) in the journal's style.
+  (Richard, 2026-12-04.)
 
 ## Legend (key)
 

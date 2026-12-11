@@ -7,6 +7,7 @@ making publication figures and drawing scientific diagrams.
 | Skill | What it does | Needs |
 |---|---|---|
 | [`scientific-writing`](scientific-writing/) | Drafts and revises papers, letters, commentary, referee responses, cover letters and book chapters in one voice. Story-first structure, field conventions, a personal voice profile measured from published papers (swap in your own), and an audit for the habits of generated prose. | Python 3, `pdftotext` (poppler) for profiles, LaTeX for `.tex` output |
+| [`book-writing`](book-writing/) | Writes non-fiction books with the author: a one-page beat plan, an interview for the author's stories and opinions, a one-pass draft from the author's own words, and separate edit passes. Learns the book's voice from the author's tracked edits. | Python 3 and `lxml` for the tracked-changes script |
 | [`figures`](figures/) | Publication-quality 2D figures with gnuplot: journal and presentation styles, perceptual colour schemes, worked examples (hysteresis, M(T) with fit, time series, 3D surface). | gnuplot 6, `pdftoppm` |
 | [`scientific-visualisation`](scientific-visualisation/) | Atoms, crystal structures, vector fields and small concept icons rendered with POV-Ray, with transparent backgrounds for papers and slides. | POV-Ray 3.7 |
 

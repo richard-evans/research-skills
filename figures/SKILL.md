@@ -65,8 +65,11 @@ to a style file propagates to every figure that loads it.
    request). Set them via the two `load` lines at the top of the script.
 5. **Render** with `GNUPLOT_LIB` set, producing a PDF.
 6. **Look at the output**: convert with `pdftoppm -png -r 150 out.pdf preview`
-   and read the PNG. Check for clipped labels, legend overlap, tick density,
-   colour contrast. Iterate on the script until it is clean.
+   and read the PNG. Check that every tick in every panel points outward with no mirrored ticks on the top and
+   right axes, that every axis label has a unit (for a dimensionless quantity, its normalisation, e.g. (M/M_s)), and
+   check for clipped labels, legend overlap, tick density,
+   colour contrast, a clear gap (>= 2.5 mm) between each y label and its tick labels, and that every
+   panel still shows its y label. Iterate on the script until it is clean.
 7. **Hand back** the `.gpl` script and the PDF. The figure must be
    reproducible from the script + data alone.
 

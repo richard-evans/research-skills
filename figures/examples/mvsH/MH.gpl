@@ -29,7 +29,7 @@ set output "MH.pdf"
 #---------------------------------------------------------------------------
 set xlabel "Applied field, {/Symbol m}_0{/Times-New-Roman-Italic H} (T)"
 set ylabel "Normalised magnetisation ({/Times-New-Roman-Italic M}/{/Times-New-Roman-Italic M}_{/Times-New-Roman s})" \
-           offset 0.5, 0
+           offset -0.5, 0
 set format y "%3.1f"
 
 #---------------------------------------------------------------------------
